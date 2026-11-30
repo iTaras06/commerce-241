@@ -1,32 +1,111 @@
 import { Link,  Outlet } from "react-router-dom";
 import './ui/Layout.css';
 
-
 export default function Layout() {
     return <>
 
     <header>
-        <div className="logo">
-            Commerce-241
+        
+        <div className="header-top">
+            <Link to="/" className="header-item logo-box">
+                <span className="logo-text">Commerce-241</span>
+            </Link>
+
+            <button type="button" className="header-item">
+                <div className="text-stack">
+                    <span className="sub-text">Deliver to</span>
+                    <span className="main-text">Ukraine</span>
+                </div>
+            </button>
+
+            <div className="search-bar">
+                <button type="button" className="search-category-btn">
+                    All <span className="arrow-down">▼</span>
+                </button>
+                <input type="text" className="search-input" placeholder="Search Commerce-241"/>
+                <button type="button" className="search-submit-btn">
+                    &#128269;&#xFE0E;
+                </button>
+            </div>
+
+            <div className="header-item hover-dropdown-trigger">
+                <span className="main-text">EN</span>
+                <span className="arrow-down">▼</span>
+                <div className="hover-dropdown">
+                    <div className="dropdown-item">🇺🇸 English - EN</div>
+                    <div className="dropdown-item">🇺🇦 Українська - UA</div>
+                </div>
+            </div>
+
+            <div className="header-item hover-dropdown-trigger text-stack">
+                <span className="sub-text">Hello, sign in</span>
+                <span className="main-text">
+                    Account &amp; Lists <span className="arrow-down">▼</span>
+                </span>
+                <div className="hover-dropdown account-menu">
+                    <div className="dropdown-header">Your Account</div>
+                    <Link to="/orders" className="dropdown-link">Orders</Link>
+                    <Link to="/wishlist" className="dropdown-link">Your Lists</Link>
+                </div>
+            </div>
+
+            <Link to="/orders" className="header-item text-stack">
+                <span className="sub-text">Returns</span>
+                <span className="main-text">&amp; Orders</span>
+            </Link>
+
+            <Link to="/cart" className="header-item cart-box">
+                <div className="cart-icon-wrapper">
+                    <span className="cart-count">0</span>
+                    <span className="cart-icon">🛒</span>
+                </div>
+                <span className="main-text">Cart</span>
+            </Link>
         </div>
-        <div className="search">
-            <input type="text" placeholder="Search..."/>
-        </div>
-        <nav>
-            <Link to="/">Home</Link> |{" "}
-            <Link to="/about">About</Link> |{" "}
-            <Link to="/contact">Contact</Link> 
+
+        <nav className="header-bottom">
+            <button type="button" className="header-item nav-all">
+                <span className="burger-icon">☰</span>
+                <span className="main-text">All</span>
+            </button>
+
+            <Link to="/prime-video" className="header-item">Prime Video</Link>
+            <Link to="/customer-service" className="header-item">Customer Service</Link>
+            <Link to="/cyber-monday" className="header-item">Cyber Monday</Link>
+            <Link to="/registry" className="header-item">Registry</Link>
+            <Link to="/gift-cards" className="header-item">Gift Cards</Link>
+            <Link to="/sell" className="header-item">Sell</Link>
         </nav>
     </header>
-
+    
     <main>
         <Outlet />
     </main>
 
     <footer>
-        Розробка комерційних додатків,
-        &copy; ITSTEP, KN-P-241, 2026
+        <button
+            type="button"
+            className="back-to-top-btn"
+            onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}>Back to top
+        </button>
+
+        <div className="footer-main">
+            <div className="footer-links">
+                    <Link to="/customer-service">Customer Service</Link>
+                    <Link to="/about">About Commerce-241</Link>
+                    <Link to="/conditions">Conditions of Use</Link>
+                    <Link to="/privacy">Privacy Notice</Link>
+                    <Link to="/health-privacy">Consumer Health Data Privacy Disclosure</Link>
+                    <Link to="/ads-privacy" className="ads-privacy-link">
+                        Your Ads Privacy Choices
+                        <span className="privacy-badge">✓✕</span>
+                    </Link>
+            </div>
+
+            <div className="footer-copyright">
+                Розробка комерційних додатків, &copy; ITSTEP, KN-P-241, 2026
+            </div>
+        </div>
     </footer>
-    
     </>;
 }
