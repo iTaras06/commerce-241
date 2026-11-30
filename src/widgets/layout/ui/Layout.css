@@ -1,0 +1,28 @@
+body {
+    margin: 0;
+    padding: 0;
+}
+#root {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+header {
+    background-color: #ed6015;
+    color: snow;
+    padding: 1rem;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+}
+header nav {
+    display: flex;
+    gap: 1rem;
+}
+main {
+    flex: 1;
+}
+footer {
+
+}
