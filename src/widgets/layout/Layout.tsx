@@ -4,12 +4,37 @@ import './ui/Layout.css';
 export default function Layout() {
     return <>
 
+    {/* <header>
+        <div className="logo">
+            Commerce-241
+        </div>
+        <div className="search">
+            <input type="text" placeholder="Search..."/>
+        </div>
+        <nav>
+            <Link className="nav-link" to="/">Home</Link>
+            <Link className="nav-link" to="/about">About</Link>
+            <Link className="nav-link" to="/contact">Contact</Link> 
+        </nav>
+    </header> */}
+
+
+
     <header>
         
         <div className="header-top">
+
+
+            {/* <div className="logo">
+                Commerce-241
+            </div> */}
+
             <Link to="/" className="header-item logo-box">
                 <span className="logo-text">Commerce-241</span>
             </Link>
+
+
+
 
             <button type="button" className="header-item">
                 <div className="text-stack">
@@ -18,15 +43,27 @@ export default function Layout() {
                 </div>
             </button>
 
+
+
+
+
+            {/* <div className="search">
+                <input type="text" placeholder="Search..."/>
+            </div> */}
+
+
             <div className="search-bar">
                 <button type="button" className="search-category-btn">
                     All <span className="arrow-down">▼</span>
                 </button>
-                <input type="text" className="search-input" placeholder="Search Commerce-241"/>
+                <input type="text" className="search-input" 
+                    placeholder="Search Commerce-241"/>
                 <button type="button" className="search-submit-btn">
                     &#128269;&#xFE0E;
                 </button>
             </div>
+
+
 
             <div className="header-item hover-dropdown-trigger">
                 <span className="main-text">EN</span>
@@ -37,6 +74,7 @@ export default function Layout() {
                 </div>
             </div>
 
+{/* HOME */}
             <div className="header-item hover-dropdown-trigger text-stack">
                 <span className="sub-text">Hello, sign in</span>
                 <span className="main-text">
@@ -45,15 +83,19 @@ export default function Layout() {
                 <div className="hover-dropdown account-menu">
                     <div className="dropdown-header">Your Account</div>
                     <Link to="/orders" className="dropdown-link">Orders</Link>
-                    <Link to="/wishlist" className="dropdown-link">Your Lists</Link>
+                    <Link to="/wishlist" className="dropdown-link">
+                        Your Lists
+                    </Link>
                 </div>
             </div>
 
+{/* ABOUT */}
             <Link to="/orders" className="header-item text-stack">
                 <span className="sub-text">Returns</span>
                 <span className="main-text">&amp; Orders</span>
             </Link>
 
+{/* CONTACT */}
             <Link to="/cart" className="header-item cart-box">
                 <div className="cart-icon-wrapper">
                     <span className="cart-count">0</span>
@@ -63,6 +105,9 @@ export default function Layout() {
             </Link>
         </div>
 
+
+
+
         <nav className="header-bottom">
             <button type="button" className="header-item nav-all">
                 <span className="burger-icon">☰</span>
@@ -70,7 +115,8 @@ export default function Layout() {
             </button>
 
             <Link to="/prime-video" className="header-item">Prime Video</Link>
-            <Link to="/customer-service" className="header-item">Customer Service</Link>
+            <Link to="/customer-service" className="header-item">
+                Customer Service</Link>
             <Link to="/cyber-monday" className="header-item">Cyber Monday</Link>
             <Link to="/registry" className="header-item">Registry</Link>
             <Link to="/gift-cards" className="header-item">Gift Cards</Link>
@@ -82,11 +128,20 @@ export default function Layout() {
         <Outlet />
     </main>
 
+
+
+    {/* <footer>
+        Розробка комерційних додатків,
+        &copy; ITSTEP, KN-P-241, 2026
+    </footer> */}
+
+
     <footer>
         <button
             type="button"
             className="back-to-top-btn"
-            onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}>Back to top
+            onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}>
+                Back to top
         </button>
 
         <div className="footer-main">
@@ -95,10 +150,11 @@ export default function Layout() {
                     <Link to="/about">About Commerce-241</Link>
                     <Link to="/conditions">Conditions of Use</Link>
                     <Link to="/privacy">Privacy Notice</Link>
-                    <Link to="/health-privacy">Consumer Health Data Privacy Disclosure</Link>
+                    <Link to="/health-privacy">
+                        Consumer Health Data Privacy Disclosure</Link>
                     <Link to="/ads-privacy" className="ads-privacy-link">
                         Your Ads Privacy Choices
-                        <span className="privacy-badge">✓✕</span>
+                        <span className="privacy-badge">✓ ✕</span>
                     </Link>
             </div>
 
