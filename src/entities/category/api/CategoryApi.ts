@@ -192,9 +192,6 @@ const categories: ICategory[] = [
                 subtitle: "Projectors",
                 href: "projectors"
             }
-
         ]
     }
-
-
 ];

@@ -256,6 +256,7 @@ body {
 
 main {
     flex: 1;
+    padding: 1vw;
 }
 
 .back-to-top-btn {

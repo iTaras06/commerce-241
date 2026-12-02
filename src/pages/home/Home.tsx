@@ -31,8 +31,7 @@ export default function Home() {
         
 
 
-        {ctg.items.map(item => 
-        <div key={item.id} className="category-item">
+        {ctg.items.map(item => <div key={item.id} className="category-item">
             <Link to={`/section/${item.href}`}>
                 <img src={item.imageUrl}/>
                 <span>{item.subtitle}</span>

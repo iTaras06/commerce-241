@@ -1,0 +1,126 @@
+.product-card {
+    border: 1px solid #ddd;
+    width: 22vw;
+}
+.product-card-banner {
+    height: 1.1em;
+    padding: 0.25em;
+    font-size: 1.5vw;
+}
+.product-card-banner span {
+    background-color: tomato;
+    border-radius: 5px;
+    color: snow;
+    padding: 2px 3px;
+}
+.product-card-img {
+    padding: 8px 0px 2px 5% ;
+    width: 100%;
+}
+.product-card-img img{
+    width: 95%;
+}
+.product-card-versions {
+    display: flex;
+    flex-direction: row;
+    gap: 8px;
+    padding-left: 10px;
+}
+.color-version {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    position:relative;
+    cursor: pointer;
+}
+
+
+/* .color-version::before {
+    content: "";
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    border: 1px solid #333;
+    position: absolute;
+    left: -3px;
+    top: -3px;
+} */
+.color-version.selected::before {
+    content: "";
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    border: 1px solid #333;
+    position: absolute;
+    left: -3px;
+    top: -3px;
+    box-sizing: content-box;
+}
+
+
+
+.product-card h3 {
+    color: #444;
+    font-size: 1.4vw;
+    font-weight: 600;
+    padding: 0 1vw;
+    text-overflow: ellipsis;
+	overflow: hidden;
+	display: -webkit-box;
+	-webkit-line-clamp: 3;
+    line-clamp: 3;
+	-webkit-box-orient: vertical;
+}
+.product-card p {
+    color: #555;
+    font-size: 1.1vw;
+    font-weight: 400;
+    padding: 0 1vw;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.product-card-rating {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    padding: 4px 1vw 2px;
+    font-size: 1vw;
+}
+
+.rating-value {
+    color: #111;
+    font-weight: 500;
+}
+
+.rating-stars {
+    display: flex;
+    align-items: center;
+    gap: 1px;
+}
+
+.star-icon {
+    width: 1vw;
+    height: 1vw;
+    display: block;
+}
+
+.rating-chevron {
+    /* width: 12px;
+    height: 12px; */
+    width: 1.8vw;
+    height: 1.8vw;
+    display: block;
+}
+
+.rating-count {
+    color: #007185;
+    /* margin-left: 2px; */
+}
+
+.product-card-sales {
+    color: #565959;
+    font-size: 1.2vw;
+    padding: 2px 1vw 12px;
+}
