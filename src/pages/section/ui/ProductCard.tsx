@@ -85,7 +85,10 @@ export default function ProductCard({product}:{product:IProduct}) {
             <img src={`/mock/${product.imageUrl}`} alt={product.title} />
 
         </div>
-        {product.versions.length > 1 && <div className="product-card-versions">
+        {product.versions.length > 1 && 
+        (!product.versions[0].color
+        ? <i>{product.versions.length} options</i>
+        :<div className="product-card-versions">
             {product.versions.map(v => <div
                 key={v.id}
 
@@ -93,12 +96,12 @@ export default function ProductCard({product}:{product:IProduct}) {
                 className={`color-version ${selectedVersionId === v.id ? "selected" : ""}`}
 
 
-                style={{backgroundColor: v.color}}
+                style={{backgroundColor: v.color || 'transparent'}}
 
                 onClick={() => setSelectedVersionId(v.id)}
 
             ></div>)}
-        </div>}
+        </div>)}
 
 
 
@@ -106,6 +109,7 @@ export default function ProductCard({product}:{product:IProduct}) {
 
         {/* <p>{product.description}</p> */}
         {product.description && <p>{product.description}</p>}
+
 
         <div className="product-card-rating">
             <span className="rating-value">{product.rating.toFixed(1)}</span>
@@ -121,6 +125,8 @@ export default function ProductCard({product}:{product:IProduct}) {
             <img src="/icons/chevron-down.png" alt="" className="rating-chevron" />
             <span className="rating-count">({formatRatingCount(product.ratingCnt)})</span>
         </div>
+
+
 
         <div className="product-card-sales">
             {formatSalesCount(product.salesCnt)} bought in past month

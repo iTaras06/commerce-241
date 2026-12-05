@@ -1,10 +1,20 @@
 import type ICategory from "../model/ICategory";
+
 export default class CategoryApi {
+    static #cache: ICategory[] | null = null;
 
     static getAll(): Promise<ICategory[]> {
         return new Promise<ICategory[]>((resolve, reject) => {
-            setTimeout(() => {resolve(categories)}, 600);
-        }); 
+            if(CategoryApi.#cache != null) {
+                resolve(CategoryApi.#cache);
+            }
+            else {
+                setTimeout(() => {
+                    CategoryApi.#cache = categories;
+                    resolve(CategoryApi.#cache)
+                }, 600);
+            }
+        });
     }
 }
 
@@ -73,62 +83,63 @@ const categories: ICategory[] = [
     },
     {
         id: "3",
-        title: "Save on kitchen needs",
+        title: "Fantastic Finds for Home",
         items: [
             {
                 id: "3-1",
                 imageUrl: "/mock/3-1.jpg",
-                subtitle: "Cookware",
-                href: "cookware"
-            },
-            {
-                id: "3-2",
-                imageUrl: "/mock/3-2.jpg",
-                subtitle: "Storage",
-                href: "storage"
-            },
-            {
-                id: "3-3",
-                imageUrl: "/mock/3-3.jpg",
-                subtitle: "Coffee & Tea",
-                href: "coffee-tea"
-            },
-            {
-                id: "3-4",
-                imageUrl: "/mock/3-4.jpg",
-                subtitle: "Dinnerware",
-                href: "dinnerware"
-            }
-
-        ]
-    },
-    {
-        id: "4",
-        title: "Fantastic Finds for Home",
-        items: [
-            {
-                id: "4-1",
-                imageUrl: "/mock/4-1.jpg",
                 subtitle: "Kitchen",
                 href: "kitchen"
             },
             {
-                id: "4-2",
-                imageUrl: "/mock/4-2.jpg",
+                id: "3-2",
+                imageUrl: "/mock/3-2.jpg",
                 subtitle: "Home Decor",
                 href: "home-decor"
             },
             {
-                id: "4-3",
-                imageUrl: "/mock/4-3.jpg",
+                id: "3-3",
+                imageUrl: "/mock/3-3.jpg",
                 subtitle: "Dining",
                 href: "dining"
             },
             {
-                id: "4-4",
-                imageUrl: "/mock/4-4.jpg",
+                id: "3-4",
+                imageUrl: "/mock/3-4.jpg",
                 subtitle: "Smart Home",
                 href: "smart-home"
+            }
+
+        ]
+    },
+
+    {
+        id: "4",
+        title: "Save on kitchen needs",
+        items: [
+            {
+                id: "4-1",
+                imageUrl: "/mock/4-1.jpg",
+                subtitle: "Cookware",
+                href: "cookware"
+            },
+            {
+                id: "4-2",
+                imageUrl: "/mock/4-2.jpg",
+                subtitle: "Storage",
+                href: "storage"
+            },
+            {
+                id: "4-3",
+                imageUrl: "/mock/4-3.jpg",
+                subtitle: "Coffee & Tea",
+                href: "coffee-tea"
+            },
+            {
+                id: "4-4",
+                imageUrl: "/mock/4-4.jpg",
+                subtitle: "Dinnerware",
+                href: "dinnerware"
             }
 
         ]
