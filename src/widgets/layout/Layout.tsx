@@ -1,7 +1,10 @@
 import { Link,  Outlet } from "react-router-dom";
 import './ui/Layout.css';
+import { useContext } from "react";
+import AppContext from "../../features/context/lib/AppContext";
 
 export default function Layout() {
+    const {isBusy} = useContext(AppContext);
     return <>
 
     {/* <header>
@@ -75,7 +78,9 @@ export default function Layout() {
             </div>
 
 {/* HOME */}
-            <div className="header-item hover-dropdown-trigger text-stack">
+            <Link className="header-item" to="/">Home</Link>
+
+            {/* <div className="header-item hover-dropdown-trigger text-stack">
                 <span className="sub-text">Hello, sign in</span>
                 <span className="main-text">
                     Account &amp; Lists <span className="arrow-down">▼</span>
@@ -87,15 +92,23 @@ export default function Layout() {
                         Your Lists
                     </Link>
                 </div>
-            </div>
+            </div> */}
+            
 
 {/* ABOUT */}
-            <Link to="/orders" className="header-item text-stack">
+            <Link className="header-item" to="/about">About</Link>
+
+            {/* <Link to="/orders" className="header-item text-stack">
                 <span className="sub-text">Returns</span>
                 <span className="main-text">&amp; Orders</span>
-            </Link>
+            </Link> */}
+
 
 {/* CONTACT */}
+            <Link className="header-item" to="/contact">Contact</Link>
+
+
+{/* CART */}           
             <Link to="/cart" className="header-item cart-box">
                 <div className="cart-icon-wrapper">
                     <span className="cart-count">0</span>
@@ -103,6 +116,12 @@ export default function Layout() {
                 </div>
                 <span className="main-text">Cart</span>
             </Link>
+
+
+{/* AUTH */}
+            {/* <Link className="nav-link" to="/auth">Auth</Link> */}
+            <Link  className="header-item" to="/auth">Auth</Link>
+
         </div>
 
 
@@ -123,6 +142,8 @@ export default function Layout() {
             <Link to="/sell" className="header-item">Sell</Link>
         </nav>
     </header>
+
+
     
     <main>
         <Outlet />
@@ -163,5 +184,12 @@ export default function Layout() {
             </div>
         </div>
     </footer>
+
+
+    {isBusy && <div className="busy-wrapper">
+        <div className="busy-content">Loading...</div>
+    </div>}
+
+
     </>;
 }

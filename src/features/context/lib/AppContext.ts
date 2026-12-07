@@ -1,0 +1,11 @@
+import { createContext } from "react";
+import type IAppContext from "../model/IAppContext";
+
+const AppContext = createContext<IAppContext>({
+    user: undefined,
+    setUser(_) {throw "setUser Not Implemented";},
+    isBusy: false,
+    setBusy(_) {throw "setBusy Not Implemented";},
+});
+
+export default AppContext;
