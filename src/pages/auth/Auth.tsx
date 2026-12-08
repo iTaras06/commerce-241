@@ -4,6 +4,7 @@ import UserApi from "../../entities/user/api/UserApi";
 import AppContext from "../../features/context/lib/AppContext";
 import { useNavigate } from "react-router-dom";
 import { ButtonTypes, SiteButton } from "../../features/site_button/ui/SiteButton";
+import UserService from "../../entities/user/lib/UserService";
 
 function validateLogin(value: string): string[] {
     const errors: string[] = [];
@@ -50,11 +51,18 @@ export default function Auth() {
         }
     }, [user, navigate]);
 
-    const [login, setLogin] = useState("");
-    const [password, setPassword] = useState("");
+    // const [login, setLogin] = useState("");
+    // const [password, setPassword] = useState("");
+    const [login, setLogin] = useState("user");//щоб входити до кабінету
+    const [password, setPassword] = useState("User1!");// без пароля 
+    const [isRemember, setRemember] = useState(false);
 
-    const [loginTouched, setLoginTouched] = useState(false);
-    const [passwordTouched, setPasswordTouched] = useState(false);
+
+    // const [loginTouched, setLoginTouched] = useState(false);
+    // const [passwordTouched, setPasswordTouched] = useState(false);
+    const [loginTouched, setLoginTouched] = useState(true);//щоб входити до кабінету
+    const [passwordTouched, setPasswordTouched] = useState(true);// без пароля 
+
 
     const loginErrors = validateLogin(login);
     const passwordErrors = validatePassword(password);
@@ -66,6 +74,9 @@ export default function Auth() {
         UserApi.authenticate(login, password)
         .then((u) => {
             if(u) {
+                if(isRemember) {
+                    UserService.saveLocal(u);
+                }
                 setUser(u);
             }
             else {
@@ -130,6 +141,12 @@ export default function Auth() {
                     <div className="validation-success">✓ Пароль відповідає вимогам</div>
                 )
             )}
+        </div>
+
+        <div className="auth-input">
+            <input type="checkbox" checked={isRemember} id="remember"
+                onChange={e => setRemember(e.target.checked)} />
+            <label htmlFor="remember">Запам'ятати мене</label>
         </div>
 
             <SiteButton 

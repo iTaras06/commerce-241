@@ -4,23 +4,8 @@ import { useContext } from "react";
 import AppContext from "../../features/context/lib/AppContext";
 
 export default function Layout() {
-    const {isBusy} = useContext(AppContext);
+    const {isBusy, user} = useContext(AppContext);
     return <>
-
-    {/* <header>
-        <div className="logo">
-            Commerce-241
-        </div>
-        <div className="search">
-            <input type="text" placeholder="Search..."/>
-        </div>
-        <nav>
-            <Link className="nav-link" to="/">Home</Link>
-            <Link className="nav-link" to="/about">About</Link>
-            <Link className="nav-link" to="/contact">Contact</Link> 
-        </nav>
-    </header> */}
-
 
 
     <header>
@@ -78,7 +63,15 @@ export default function Layout() {
             </div>
 
 {/* HOME */}
-            <Link className="header-item" to="/">Home</Link>
+
+            {/* <Link className="nav-link" to="/" title="Домашня сторінка">
+                <span className="material-symbols-outlined">home</span>
+            </Link> */}
+
+
+            <Link className="header-item" to="/" title="Домашня сторінка">
+                <span className="material-symbols-outlined">home</span>
+            </Link>
 
             {/* <div className="header-item hover-dropdown-trigger text-stack">
                 <span className="sub-text">Hello, sign in</span>
@@ -93,10 +86,20 @@ export default function Layout() {
                     </Link>
                 </div>
             </div> */}
-            
+
 
 {/* ABOUT */}
-            <Link className="header-item" to="/about">About</Link>
+
+            {/* <Link className="nav-link" to="/about" title="Про нас">
+                <span className="material-symbols-outlined">chat_info</span>
+            </Link> */}
+
+
+            <Link className="header-item" to="/about" title="Про нас">
+                <span className="material-symbols-outlined">
+                    chat_info
+                </span>
+            </Link>
 
             {/* <Link to="/orders" className="header-item text-stack">
                 <span className="sub-text">Returns</span>
@@ -105,25 +108,54 @@ export default function Layout() {
 
 
 {/* CONTACT */}
-            <Link className="header-item" to="/contact">Contact</Link>
+
+            {/* <Link className="nav-link" to="/contact" title="Наші контакти">
+                <span className="material-symbols-outlined">person_pin_circle</span>
+            </Link> */}
+
+
+            <Link className="header-item" to="/contact" title="Наші контакти">
+                <span className="material-symbols-outlined">
+                    person_pin_circle
+                </span>
+            </Link>
+            
 
 
 {/* CART */}           
-            <Link to="/cart" className="header-item cart-box">
-                <div className="cart-icon-wrapper">
+            <Link  className="header-item cart-box" to="/cart" title="Нумо купувати!">
+                {/* <div className="cart-icon-wrapper">
                     <span className="cart-count">0</span>
                     <span className="cart-icon">🛒</span>
                 </div>
-                <span className="main-text">Cart</span>
+                <span className="main-text">Cart</span> */}
+                <span className="material-symbols-outlined">
+                    remove_shopping_cart
+                </span>
             </Link>
 
 
 {/* AUTH */}
-            {/* <Link className="nav-link" to="/auth">Auth</Link> */}
-            <Link  className="header-item" to="/auth">Auth</Link>
+
+            {/* {user
+            ?<Link className="nav-link" to="/profile" title="Мій профіль">
+                <img src={user.imageUrl} alt='User' className="nav-user-avatar" />
+            </Link>
+            :<Link className="nav-link" to="/auth" title="Вхід до сайту">
+                <span className="material-symbols-outlined">account_circle</span>
+            </Link>} */}
+
+
+            {user
+            ?<Link className="header-item" to="/profile" title="Мій профіль">
+                <img src={user.imageUrl} alt='User' className="nav-user-avatar"/>
+            </Link>
+            :<Link  className="header-item" to="/auth" title="Вхід до кабінету">
+                <span className="material-symbols-outlined">account_circle</span>
+            </Link>}
+
 
         </div>
-
 
 
 
@@ -133,14 +165,31 @@ export default function Layout() {
                 <span className="main-text">All</span>
             </button>
 
-            <Link to="/prime-video" className="header-item">Prime Video</Link>
+            <Link to="/prime-video" className="header-item">
+                Prime Video
+            </Link>
+
             <Link to="/customer-service" className="header-item">
-                Customer Service</Link>
-            <Link to="/cyber-monday" className="header-item">Cyber Monday</Link>
-            <Link to="/registry" className="header-item">Registry</Link>
-            <Link to="/gift-cards" className="header-item">Gift Cards</Link>
-            <Link to="/sell" className="header-item">Sell</Link>
+                Customer Service
+            </Link>
+
+            <Link to="/cyber-monday" className="header-item">
+                Cyber Monday
+            </Link>
+
+            <Link to="/registry" className="header-item">
+                Registry
+            </Link>
+
+            <Link to="/gift-cards" className="header-item">
+                Gift Cards
+            </Link>
+
+            <Link to="/sell" className="header-item">
+                Sell
+            </Link>
         </nav>
+
     </header>
 
 

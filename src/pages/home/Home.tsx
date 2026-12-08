@@ -1,18 +1,26 @@
-import { useEffect, useState } from "react";
+import { useContext, useEffect, useState } from "react";
 import type ICategory from "../../entities/category/model/ICategory";
 import CategoryApi from "../../entities/category/api/CategoryApi";
 import { Link } from "react-router-dom";
 import './ui/Home.css';
+import AppContext from "../../features/context/lib/AppContext";
 
 export default function Home() {
+    const {setBusy} = useContext(AppContext);
     const [categories, setCategories] = useState<ICategory[]>([]);
 
     useEffect(() => {
-        CategoryApi.getAll().then(setCategories);
+        setBusy(true);
+        CategoryApi.getAll()
+        .then(setCategories)
+        .finally(() => setBusy(false));
     }, []);
 
     return <>
-    <h2>Вітаємо у крамниці!</h2>
+    <h2>
+        {/* <span className="material-symbols-outlined">home</span> */}
+        Вітаємо у крамниці!
+    </h2>
 
 
 

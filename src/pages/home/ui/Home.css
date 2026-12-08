@@ -58,3 +58,6 @@ h2 {
   font-weight: 400;
   line-height: 1;
 }
+.category-item span {
+    font-size: 1.25vw;
+}

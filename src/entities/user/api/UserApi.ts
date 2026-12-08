@@ -11,7 +11,7 @@ export default class UserApi {
                 if(login.length == 0 || password.length == 0) {
                     reject("Invalid credentials");
                 }
-                else if(login == 'user' && password == 'Qwer5%') {
+                else if(login == 'user' && password == 'User1!') {
                     const now = new Date().getTime();
                      resolve({
                         id: 'user-1',
