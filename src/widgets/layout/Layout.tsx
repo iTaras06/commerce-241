@@ -1,10 +1,88 @@
 import { Link,  Outlet } from "react-router-dom";
 import './ui/Layout.css';
-import { useContext } from "react";
+import { useContext, useEffect, useRef, useState } from "react";
 import AppContext from "../../features/context/lib/AppContext";
+import type IToast from "../../features/toast/model/IToast";
+import { ToastType } from "../../features/toast/model/IToast";
 
-export default function Layout() {
+export default function Layout(
+    {toastQueue, setToastQueue}:
+    {toastQueue:IToast[], setToastQueue:React.Dispatch<React.SetStateAction<IToast[]>>}
+
+) {
     const {isBusy, user} = useContext(AppContext);
+    const [shownToast, setShownToast] = useState<IToast|undefined>();
+    const timerRef = useRef<number | undefined>(undefined);
+
+
+    const closeToast = (toastId?: number) => {
+        if (timerRef.current !== undefined) {
+            window.clearTimeout(timerRef.current);
+            timerRef.current = undefined;
+        }
+        setToastQueue((prev) => prev.filter(t => t.id !== toastId));
+        setShownToast(undefined);
+    };
+
+    const onToastClick = () => {
+        if (!shownToast) return;
+        shownToast.action?.();
+        closeToast(shownToast.id);
+    };
+
+
+
+
+
+
+
+//    useEffect(() => {
+//         // console.log(toastQueue, shownToast);
+//         if(toastQueue.length > 0) {
+//             if(!shownToast) {
+//                 let toast = toastQueue[0];
+//                 setShownToast(toast);
+//                 setTimeout(
+//                     () => {
+//                         setToastQueue((prev) => prev.filter(t => t.id != toast.id));
+//                         setShownToast(undefined);
+//                     }, 
+//                     (toast.interval ?? 3) * 1000
+//                 );
+//             }
+//         }
+//     }, [toastQueue]);
+
+
+
+    useEffect(() => {
+        if (toastQueue.length > 0 && !shownToast) {
+            const toast = toastQueue[0];
+            setShownToast(toast);
+            timerRef.current = window.setTimeout(
+                () => closeToast(toast.id),
+                (toast.interval ?? 3) * 1000
+            );
+        }
+    }, [toastQueue, shownToast]);
+
+
+    const getToastType = (toast: IToast): ToastType => {
+        if (toast.type) return toast.type;
+        return toast.isUrgent ? ToastType.error : ToastType.info;
+    };
+
+    const getToastIcon = (type: ToastType): string => {
+        switch (type) {
+            case ToastType.warning: return "warning";
+            case ToastType.error:   return "error";
+            case ToastType.info:
+            default:                return "info";
+        }
+    };
+
+    const currentToastType = shownToast ? getToastType(shownToast) : ToastType.info;
+    
     return <>
 
 
@@ -230,8 +308,12 @@ export default function Layout() {
 
             <div className="footer-copyright">
                 Розробка комерційних додатків, &copy; ITSTEP, KN-P-241, 2026
+                        
+                    --{toastQueue.length}--  
+
             </div>
         </div>
+
     </footer>
 
 
@@ -239,6 +321,37 @@ export default function Layout() {
         <div className="busy-content">Loading...</div>
     </div>}
 
+    {/* {shownToast && <div className="toaster-container">
+        <div className={"toast-view toast-view-" + (shownToast.isUrgent ? "urgent" : "normal")}>{shownToast.message}</div>
+    </div>} */}
+
+
+
+    {shownToast && <div className="toaster-container">
+        <div 
+            className={
+                `toast-view toast-view-${currentToastType}` +
+                (shownToast.action ? " toast-view-clickable" : "")
+            }
+            onClick={onToastClick}
+            title={shownToast.action ? "Натисніть, щоб перейти" : "Натисніть, щоб закрити"}>
+
+            <div className="toast-header">
+                <span className="material-symbols-outlined toast-icon">
+                    {getToastIcon(currentToastType)}
+                </span>
+                <span className="toast-title">
+                    {shownToast.title ?? "Повідомлення"}
+                </span>
+                <span className="toast-close">✕</span>
+            </div>
+            
+            <div className="toast-body">
+                {shownToast.message}
+            </div>
+
+        </div>
+    </div>}
 
     </>;
 }
