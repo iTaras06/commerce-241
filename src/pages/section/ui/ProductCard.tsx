@@ -1,6 +1,11 @@
-import { useState } from "react";
+import { useState, useContext} from "react";
 import type IProduct from "../../../entities/section/model/IProduct";
+import { ButtonTypes, SiteButton } from "../../../features/site_button/ui/SiteButton";
 import './ProductCard.css';
+import AppContext from "../../../features/context/lib/AppContext";
+import { useNavigate } from "react-router-dom";
+import type ICart from "../../../entities/cart/model/ICart";
+
 
 function formatRatingCount(num: number): string {
     if (num >= 1000) {
@@ -70,9 +75,59 @@ function StarIcon({ type, id }: { type: "full" | "half" | "empty"; id: string })
 
 
 export default function ProductCard({product}:{product:IProduct}) {
+    const {activeCart, setActiveCart} = useContext(AppContext);
+    const navigate = useNavigate();
+
+    const isInCart:boolean = !!activeCart.items.find(i => i.productVersion.id == product.versions[0].id);
+
+    const toCartClick = () => {
+        // якщо товар вже є у кошику, то клік переводить до сторінки
+        // кошику. Якщо ні, то додає товар, створює Тост
+        if(isInCart) {
+            navigate('/cart');
+        }
+        else {
+            const newCart:ICart = {
+                ...activeCart, 
+                items: [
+                    ...activeCart.items, 
+                    {
+                        id: Math.random().toString(), 
+                        productVersion: {
+                            ...product.versions[0],
+                            product
+                        },
+                        quantity: 1,
+                        price: product.versions[0].price,
+                    }
+                ],
+            };
+            // будь-яка зміна кошику потребує перерахунку усіх цін в своєму складі.
+            let cartPrice = 0;
+            for(let ci of newCart.items) {
+                cartPrice += ci.price * ci.quantity;
+            }
+            newCart.price = cartPrice;
+            // ------------------
+            setActiveCart(newCart);
+        }
+    };
+
+
+
+
+
+
+
+
     const [selectedVersionId, setSelectedVersionId] = useState<string | undefined>(
         product.versions[0]?.id
     );
+
+
+    const prices = product.versions.map(v => v.price);
+    const minPrice = Math.min(...prices);
+    const maxPrice = Math.max(...prices);
 
 
     return <div className="product-card">
@@ -85,29 +140,46 @@ export default function ProductCard({product}:{product:IProduct}) {
             <img src={`/mock/${product.imageUrl}`} alt={product.title} />
 
         </div>
-        {product.versions.length > 1 && 
-        (!product.versions[0].color
-        ? <i>{product.versions.length} options</i>
-        :<div className="product-card-versions">
-            {product.versions.map(v => <div
-                key={v.id}
 
-                // className="color-version"
-                className={`color-version ${selectedVersionId === v.id ? "selected" : ""}`}
+        {/* {product.versions.length > 1  
+        ?  (!product.versions[0].color */}
+
+        {product.versions.length > 1 && (
+            !product.versions[0].color
+
+            ?   <i>{product.versions.length} options</i>
+            :   <div className="product-card-versions">
+                    {product.versions.map(v => <div
+                        key={v.id}
+
+                        // className="color-version"
+                        className={`color-version ${selectedVersionId === v.id ? "selected" : ""}`}
 
 
-                style={{backgroundColor: v.color || 'transparent'}}
+                        style={{backgroundColor: v.color || 'transparent'}}
 
-                onClick={() => setSelectedVersionId(v.id)}
+                        onClick={() => setSelectedVersionId(v.id)}
 
-            ></div>)}
-        </div>)}
+                    ></div>)}
 
+
+                {/* </div>)
+        : <b><strong>{product.versions[0].price}</strong> грн</b>
+        } */}
+
+
+            </div>
+        )}
+
+        <b>
+            <strong>
+                {minPrice === maxPrice ? minPrice : `${minPrice} - ${maxPrice}`}
+            </strong> грн
+        </b>
 
 
         <h3>{product.title}</h3>
 
-        {/* <p>{product.description}</p> */}
         {product.description && <p>{product.description}</p>}
 
 
@@ -131,6 +203,11 @@ export default function ProductCard({product}:{product:IProduct}) {
         <div className="product-card-sales">
             {formatSalesCount(product.salesCnt)} bought in past month
         </div>
+
+        { isInCart ? <SiteButton title="До кошику" action={toCartClick} className="product-card-button" buttonType={ButtonTypes.secondary} />
+        : product.versions.length == 1 ? <SiteButton title="Придбати" action={toCartClick} className="product-card-button" />
+        : <SiteButton title="До опцій" className="product-card-button" buttonType={ButtonTypes.danger} />
+        }
 
 
     </div>

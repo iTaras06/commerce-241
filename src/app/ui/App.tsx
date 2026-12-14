@@ -4,10 +4,13 @@ import AppContext from "../../features/context/lib/AppContext";
 import Router from "./Router";
 import UserService from "../../entities/user/lib/UserService";
 import type IToast from "../../features/toast/model/IToast";
+import type ICart from "../../entities/cart/model/ICart";
+import CartService from "../../entities/cart/lib/CartService";
 
 export default function App() {
   const [user, setUser] = useState<IUser|undefined>();
   const [isBusy, setBusy] = useState<boolean>(false);
+  const [cart, setCart] = useState<ICart>(CartService.emptyCart);
   const [toastQueue, setToastQueue] = useState<IToast[]>([]);
 
  const addToast = (toast:IToast):void => {
@@ -34,7 +37,7 @@ export default function App() {
     }
   }, []);
 
-  return <AppContext.Provider value={{addToast, isBusy, setBusy, user, setUser}}>
+  return <AppContext.Provider value={{activeCart:cart, setActiveCart:setCart, addToast, isBusy, setBusy, user, setUser}}>
     <Router toastQueue={toastQueue}  setToastQueue={setToastQueue} />
     
   </AppContext.Provider>;

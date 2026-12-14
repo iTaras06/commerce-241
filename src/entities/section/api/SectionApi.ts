@@ -43,6 +43,7 @@ const sections: ISection[] = [
                         // color: "#ddd",
                         price: 39500,
                         stock: 10,
+                        imageUrl: "laptop-1.jpg",
                     },
                     {
                         id: "laptop-1-2",
@@ -50,13 +51,15 @@ const sections: ISection[] = [
                         // color: "#444",
                         price: 41500,
                         stock: 10,
+                        imageUrl: "laptop-1.jpg",
                     },
                     {
                         id: "laptop-1-3",
                         titleAddon: "Gold",
                         // color: "#c8a033",
-                        price: 2499,
+                        price: 29499,
                         stock: 10,
+                        imageUrl: "laptop-1.jpg",
                     }
                 ]
             },
@@ -76,14 +79,16 @@ const sections: ISection[] = [
                         // color: "#ddd",
                         price: 41500,
                         stock: 10,
+                        imageUrl: "laptop-2.jpg",
                     },
-                    {
-                        id: "laptop-2-2",
-                        titleAddon: "384GB Storage",
-                        // color: "#444",
-                        price: 41500,
-                        stock: 10,
-                    },
+                    // {
+                    //     id: "laptop-2-2",
+                    //     titleAddon: "384GB Storage",
+                    //     // color: "#444",
+                    //     price: 41500,
+                    //     stock: 10,
+                    //     imageUrl: "laptop-2.jpg",
+                    // },
                     // {
                     //     id: "laptop-2-3",
                     //     titleAddon: "Gold",
@@ -107,8 +112,9 @@ const sections: ISection[] = [
                         id: "laptop-3-1",
                         titleAddon: "256GB Storage",
                         color: null,
-                        price: 41500,
+                        price: 40500,
                         stock: 10,
+                        imageUrl: "laptop-3.jpg",
                     },
                     {
                         id: "laptop-3-2",
@@ -116,13 +122,15 @@ const sections: ISection[] = [
                         color: null,
                         price: 41500,
                         stock: 10,
+                        imageUrl: "laptop-3.jpg",
                     },
                     {
                         id: "laptop-3-3",
                         titleAddon: "384GB Storage",
                         color: null,
-                        price: 41500,
+                        price: 42500,
                         stock: 10,
+                        imageUrl: "laptop-3.jpg",
                     }
                 ]
             },
@@ -140,15 +148,17 @@ const sections: ISection[] = [
                         id: "laptop-4-1",
                         titleAddon: "256GB Storage",
                         color: null,
-                        price: 41500,
+                        price: 55500,
                         stock: 10,
+                        imageUrl: "laptop-4.jpg",
                     },
                     {
                         id: "laptop-4-2",
                         titleAddon: "384GB Storage",
                         color: null,
-                        price: 41500,
+                        price: 70500,
                         stock: 10,
+                        imageUrl: "laptop-4.jpg",
                     },
                     // {
                     //     id: "laptop-4-3",
@@ -171,17 +181,25 @@ const sections: ISection[] = [
                 id: "kitchen-1",
                 imageUrl: "kitchen-1.jpg",
                 title: "Astercook Bamboo Cutting Boards for Kitchen",
-                description: "Reversible boards with wood storage stand, juice grooves and easy-grip handles for chopping and charcuterie.",
+                description: "Reversible boards with wood storage stand, juice grooves and easy-grip handles for chopping and charcuterie",
                 rating: 4.5,
                 ratingCnt: 3900,
                 salesCnt: 40000,
                 banner: "Best seller",
-                versions: []
+                versions: [
+                    {
+                        id: "kitchen-1-1", 
+                        imageUrl: "kitchen-1.jpg", 
+                        price: 750, 
+                        stock: 10
+                    }
+                ]
             },
             {
                 id: "kitchen-2",
                 imageUrl: "kitchen-2.jpg",
-                title: "Mixing Bowls with Airtight Lids Set, 26PCS Stainless Steel Khaki Bowls with Grater Attachments, Non-Slip Bottoms & Kitchen Gadgets Set, Size 7, 4, 2.5, 2.0,1.5, 1QT, Great for Mixing & Serving",
+                title: "21 PCS Khaki Mixing Bowls with Lids Set, Stainless Steel Bowls",
+                description: "Size 4.5, 4, 3.5, 2.1, 1.5, 1.1 QT for Mixing, Kitchen Bowls with Non-Slip Silicone Base and Grater Attachments",
                 rating: 4.8,
                 ratingCnt: 5300,
                 salesCnt: 10345,
@@ -193,6 +211,7 @@ const sections: ISection[] = [
                         color: "#ddd",
                         price: 2499,
                         stock: 10,
+                        imageUrl: "kitchen-2.jpg",
                     },
                     {
                         id: "kitchen-2-2",
@@ -200,6 +219,7 @@ const sections: ISection[] = [
                         color: "#444",
                         price: 2499,
                         stock: 10,
+                        imageUrl: "kitchen-2.jpg",
                     },
                     {
                         id: "kitchen-2-3",
@@ -207,18 +227,27 @@ const sections: ISection[] = [
                         color: "#c8a033",
                         price: 2499,
                         stock: 10,
+                        imageUrl: "kitchen-2.jpg",
                     }
                 ]
             },
             {
                 id: "kitchen-3",
                 imageUrl: "kitchen-3.jpg",
-                title: "Mueller Pro-Series 10-in-1, 8 Blade Vegetable Chopper, Onion Mincer, Cutter, Dicer, Egg Slicer with Container, French Fry Cutter Potatoe Slicer, Home Essentials & Kitchen Gadgets, Salad Chopper",
+                title: "Fullstar Pro Original Vegetable Chopper & Spiralizer, All-in-1 Kitchen Tool",
+                description: "Multi-Blade Veggie Chopper, 5-Cup Container Onion & Food Cutter Dicer Spiralizer Dishwasher Safe Kitchen Gadgets & Essentials",
                 rating: 4.5,
                 ratingCnt: 33900,
                 salesCnt: 20222,
                 banner: "Best seller",
-                versions: []
+                versions: [
+                    {
+                        id: "kitchen-3-1", 
+                        imageUrl: "kitchen-3.jpg", 
+                        price: 850, 
+                        stock: 10
+                    }
+                ]
             },
             {
                 id: "kitchen-4",
@@ -229,7 +258,15 @@ const sections: ISection[] = [
                 ratingCnt: 15900,
                 salesCnt: 30000,
                 banner: "Overall Pick",
-                versions: []
+                versions: [
+                    {
+                        id: "kitchen-4-1", 
+                        imageUrl: "kitchen-4.jpg", 
+                        price: 599, 
+                        stock: 10
+                    }
+
+                ]
             },
         ]
     }

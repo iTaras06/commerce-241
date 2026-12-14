@@ -23,15 +23,17 @@ body {
     flex-direction: row;
     justify-content: space-between;
 } */
-
 /* header nav {
     display: flex;
     gap: 1rem;
 } */
-
 /* .nav-link{
     color: snow;
     text-decoration:none;
+} */
+/* .nav-logo {
+    color: snow;
+    text-decoration: none;
 } */
 /* .nav-user-avatar {
     max-width: 24px;
@@ -210,7 +212,17 @@ body {
 }
 
 .cart-box {
-    gap: 4px;
+    gap: 2px;
+    position: relative;
+    top:4px;
+
+}
+.cart-box span {
+    position: absolute;
+    left: 17px;
+    top: 1px;
+    color: snow;
+    font-weight: 500;
 }
 
 .cart-icon-wrapper {

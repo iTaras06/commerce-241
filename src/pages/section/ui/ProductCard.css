@@ -1,6 +1,9 @@
 .product-card {
     border: 1px solid #ddd;
     width: 22vw;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
 }
 .product-card-banner {
     height: 1.1em;
@@ -123,6 +126,9 @@
     padding: 2px 1vw 12px;
 }
 
+
+
+
 .product-card i{
     color: #555;
     font-size: 1.1vw;
@@ -132,4 +138,23 @@
     white-space: nowrap;
     text-overflow: ellipsis;
 
+}
+
+
+
+.product-card b {
+    color: #555;
+    font-size: 1.1vw;
+    font-weight: 400;
+    padding: .75em 1vw 0 1vw;
+    white-space: nowrap;
+}
+.product-card strong {
+    color: #8d1313;
+    font-size: 1.7vw;
+    font-weight: 600;
+}
+.product-card-button {
+    margin: .5em 5%;
+    width: 90%;
 }

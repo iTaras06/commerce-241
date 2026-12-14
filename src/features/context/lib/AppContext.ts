@@ -1,5 +1,6 @@
 import { createContext } from "react";
 import type IAppContext from "../model/IAppContext";
+import CartService from "../../../entities/cart/lib/CartService";
 
 const AppContext = createContext<IAppContext>({
     user: undefined,
@@ -7,6 +8,8 @@ const AppContext = createContext<IAppContext>({
     isBusy: false,
     setBusy(_) {throw "setBusy Not Implemented";},
     addToast(_) {throw "addToast Not Implemented";},
+    activeCart: CartService.emptyCart,
+    setActiveCart(_) {throw "setActiveCart Not Implemented";},
 });
 
 export default AppContext;
