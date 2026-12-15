@@ -57,7 +57,7 @@ const sections: ISection[] = [
                         id: "laptop-1-3",
                         titleAddon: "Gold",
                         // color: "#c8a033",
-                        price: 29499,
+                        price: 45000,
                         stock: 10,
                         imageUrl: "laptop-1.jpg",
                     }
@@ -93,7 +93,7 @@ const sections: ISection[] = [
                     //     id: "laptop-2-3",
                     //     titleAddon: "Gold",
                     //     // color: "#c8a033",
-                    //     price: 2499,
+                    //     price: 41500,
                     //     stock: 10,
                     // }
                 ]
@@ -156,7 +156,7 @@ const sections: ISection[] = [
                         id: "laptop-4-2",
                         titleAddon: "384GB Storage",
                         color: null,
-                        price: 70500,
+                        price: 57500,
                         stock: 10,
                         imageUrl: "laptop-4.jpg",
                     },
@@ -190,7 +190,7 @@ const sections: ISection[] = [
                     {
                         id: "kitchen-1-1", 
                         imageUrl: "kitchen-1.jpg", 
-                        price: 750, 
+                        price: 1000, 
                         stock: 10
                     }
                 ]
@@ -209,7 +209,7 @@ const sections: ISection[] = [
                         id: "kitchen-2-1",
                         titleAddon: "Silver",
                         color: "#ddd",
-                        price: 2499,
+                        price: 2400,
                         stock: 10,
                         imageUrl: "kitchen-2.jpg",
                     },
@@ -217,7 +217,7 @@ const sections: ISection[] = [
                         id: "kitchen-2-2",
                         titleAddon: "Graphite",
                         color: "#444",
-                        price: 2499,
+                        price: 2400,
                         stock: 10,
                         imageUrl: "kitchen-2.jpg",
                     },
@@ -225,7 +225,7 @@ const sections: ISection[] = [
                         id: "kitchen-2-3",
                         titleAddon: "Gold",
                         color: "#c8a033",
-                        price: 2499,
+                        price: 2400,
                         stock: 10,
                         imageUrl: "kitchen-2.jpg",
                     }
@@ -262,7 +262,7 @@ const sections: ISection[] = [
                     {
                         id: "kitchen-4-1", 
                         imageUrl: "kitchen-4.jpg", 
-                        price: 599, 
+                        price: 600, 
                         stock: 10
                     }
 

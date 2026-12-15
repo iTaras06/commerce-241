@@ -5,6 +5,7 @@ import './ProductCard.css';
 import AppContext from "../../../features/context/lib/AppContext";
 import { useNavigate } from "react-router-dom";
 import type ICart from "../../../entities/cart/model/ICart";
+import CartService from "../../../entities/cart/lib/CartService";
 
 
 function formatRatingCount(num: number): string {
@@ -102,12 +103,8 @@ export default function ProductCard({product}:{product:IProduct}) {
                     }
                 ],
             };
-            // будь-яка зміна кошику потребує перерахунку усіх цін в своєму складі.
-            let cartPrice = 0;
-            for(let ci of newCart.items) {
-                cartPrice += ci.price * ci.quantity;
-            }
-            newCart.price = cartPrice;
+                // будь-яка зміна кошику потребує перерахунку усіх цін в своєму складі.
+            CartService.calcPrices(newCart);
             // ------------------
             setActiveCart(newCart);
         }
