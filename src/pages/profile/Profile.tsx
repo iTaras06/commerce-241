@@ -3,9 +3,12 @@ import AppContext from "../../features/context/lib/AppContext";
 import { useNavigate } from "react-router-dom";
 import './ui/Profile.css';
 import UserService from "../../entities/user/lib/UserService";
+import CartService from "../../entities/cart/lib/CartService";
+import type ICart from "../../entities/cart/model/ICart";
+
 
 export default function Profile() {
-    const {user, setUser} = useContext(AppContext);
+    const {user, setUser, setActiveCart} = useContext(AppContext);
     const navigate = useNavigate();
 
     useEffect(() => {
@@ -15,9 +18,11 @@ export default function Profile() {
     }, [user, navigate]);
 
     const onExitClick = () => {
-        if(confirm("Підтверджуєте вихід?")) {
+        if(confirm("Підтверджуєте вихід та видалення кошику?")) {
             UserService.deleteLocal();
             setUser(undefined);
+            CartService.deleteLocal();
+            setActiveCart(CartService.emptyCart);
         }
     };
 
@@ -84,4 +89,8 @@ export default function Profile() {
                 </button>
             </div>
         </div>;
+}
+
+function setActiveCart(emptyCart: ICart) {
+    throw new Error("Function not implemented.");
 }

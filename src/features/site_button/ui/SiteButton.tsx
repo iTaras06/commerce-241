@@ -21,7 +21,7 @@ function SiteButton(
     buttonType ??= ButtonTypes.primary;
 
     return <button 
-                className={`site-button site-button-${buttonType} ${className}` }
+                className={`site-button site-button-${buttonType} ${className ?? ""}` }
                 onClick={() => {if(action)action();}}>
         {title}
     </button>;

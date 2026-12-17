@@ -1,6 +1,84 @@
+import Base64 from "../../../shared/base64/Base64";
 import type ICart from "../model/ICart";
 
 export default class CartService {
+
+     static #cartKey:string = "cart-241";
+    
+        static saveLocal(cart:ICart):void {
+            window.localStorage.setItem(
+                CartService.#cartKey,
+                Base64.encode(JSON.stringify(cart))
+            );
+        }
+
+
+
+        static loadLocal(): ICart | undefined {
+            const cart = window.localStorage.getItem(
+                CartService.#cartKey
+            );
+            if (cart == null) return undefined;
+
+            try {
+                return JSON.parse(Base64.decode(cart));
+            }
+            catch (err) {
+                console.error("CartService: помилка читання збереженого кошика", err);
+                CartService.deleteLocal();
+                return undefined;
+            }
+        }
+    
+        // static loadLocal():ICart | undefined {
+        //     const cartData = window.localStorage.getItem(
+        //         CartService.#cartKey
+        //     );
+        //     if(cartData == null) return undefined;
+    
+    
+        //     try {
+        //         const user: ICart = JSON.parse(Base64.decode(cartData));
+        //         const expTime = Number(user?.token?.exp);
+        //         const now = Date.now();
+    
+        //         const bufferMs = 10 * 1000;
+    
+        //         if (!expTime || Number.isNaN(expTime) || expTime - bufferMs <= now) {
+        //             console.warn("UserService: токен недійсний або термін його дії добігає кінця. Збережені дані видалено.", {
+        //                 exp: expTime,
+        //                 now,
+        //                 remainingSec: Math.round((expTime - now) / 1000)
+        //             });
+        //             CartService.deleteLocal();
+        //             return undefined;
+        //         }
+    
+        //         console.log(`UserService: токен дійсний (залишилось ~${Math.round((expTime - now) / 1000)} сек.)`);
+        //         return user;
+        //     }
+        //     catch (err) {
+        //         console.error("UserService: помилка читання збережених даних", err);
+        //         CartService.deleteLocal();
+        //         return undefined;
+        //     }
+        // }
+    
+        static deleteLocal():void {
+            window.localStorage.removeItem(
+                CartService.#cartKey
+            );
+        }
+
+
+
+
+
+
+
+
+
+
 
     // static calcPrices(cart:ICart) {
     //      // будь-яка зміна кошику потребує перерахунку усіх цін в своєму складі

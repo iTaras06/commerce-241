@@ -70,11 +70,6 @@ function StarIcon({ type, id }: { type: "full" | "half" | "empty"; id: string })
 
 
 
-
-
-
-
-
 export default function ProductCard({product}:{product:IProduct}) {
     const {activeCart, setActiveCart} = useContext(AppContext);
     const navigate = useNavigate();
@@ -110,10 +105,9 @@ export default function ProductCard({product}:{product:IProduct}) {
         }
     };
 
-
-
-
-
+    const toOptionsClick = () => {
+        navigate(`/product/${product.slug || product.id}`);
+    }
 
 
 
@@ -202,8 +196,8 @@ export default function ProductCard({product}:{product:IProduct}) {
         </div>
 
         { isInCart ? <SiteButton title="До кошику" action={toCartClick} className="product-card-button" buttonType={ButtonTypes.secondary} />
-        : product.versions.length == 1 ? <SiteButton title="Придбати" action={toCartClick} className="product-card-button" />
-        : <SiteButton title="До опцій" className="product-card-button" buttonType={ButtonTypes.danger} />
+            : product.versions.length == 1 ? <SiteButton title="Придбати" action={toCartClick} className="product-card-button" />
+            : <SiteButton title="До опцій" action={toOptionsClick} className="product-card-button" buttonType={ButtonTypes.danger} />
         }
 
 

@@ -5,6 +5,7 @@ import Router from "./Router";
 import UserService from "../../entities/user/lib/UserService";
 import type IToast from "../../features/toast/model/IToast";
 import type ICart from "../../entities/cart/model/ICart";
+import CartSerice from "../../entities/cart/lib/CartService";
 import CartService from "../../entities/cart/lib/CartService";
 
 export default function App() {
@@ -13,7 +14,7 @@ export default function App() {
   const [cart, setCart] = useState<ICart>(CartService.emptyCart);
   const [toastQueue, setToastQueue] = useState<IToast[]>([]);
 
- const addToast = (toast:IToast):void => {
+  const addToast = (toast:IToast):void => {
     if(!toast.id) {
       toast.id = Math.random();
     }
@@ -29,13 +30,24 @@ export default function App() {
   // при запуску застосунку перевіряємо наявність збережених
   // локальних даних та відновлюємо їх
   useEffect(() => {
-    try {
-      setUser(UserService.loadLocal());
-    }
-    catch {
-      UserService.deleteLocal();
-    }
+    try { setUser(UserService.loadLocal()); }
+    catch { UserService.deleteLocal(); }
+
+    try { setCart(CartService.loadLocal() || CartService.emptyCart); }
+    catch { CartService.deleteLocal(); }
+
+
+    return () => {
+      // console.log("Exit and save ", cart);
+      // alert("Exit and save " + JSON.stringify(cart));
+
+      // CartService.saveLocal(cart);
+    };
   }, []);
+
+  useEffect(() => {
+    CartService.saveLocal(cart);
+  }, [cart]);
 
   return <AppContext.Provider value={{activeCart:cart, setActiveCart:setCart, addToast, isBusy, setBusy, user, setUser}}>
     <Router toastQueue={toastQueue}  setToastQueue={setToastQueue} />

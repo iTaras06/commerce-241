@@ -1,41 +1,119 @@
-import { useContext } from 'react';
+import { useContext, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import './ui/Cart.css';
 import AppContext from '../../features/context/lib/AppContext';
 import type ICartItem from '../../entities/cart/model/ICartItem';
 import CartSerice from '../../entities/cart/lib/CartService';
 import type ICart from '../../entities/cart/model/ICart';
-import { SiteButton } from '../../features/site_button/ui/SiteButton';
+import { ButtonTypes, SiteButton } from '../../features/site_button/ui/SiteButton';
+import CartService from '../../entities/cart/lib/CartService';
 
 const FREE_DELIVERY_THRESHOLD = 5000;
 
+function validateFullName(value: string): string[] {
+    const errors: string[] = [];
+    if (value.trim().length < 3) {
+        errors.push("Мінімум 3 символи");
+    }
+    return errors;
+}
+
+function validatePhone(value: string): string[] {
+    const errors: string[] = [];
+    const trimmed = value.trim();
+    if (!trimmed) {
+        errors.push("Введіть номер телефону");
+        return errors;
+    }
+    if (!/^[+\d\s()-]+$/.test(trimmed)) {
+        errors.push("Дозволені лише цифри, пробіли, дужки, дефіс та +");
+    }
+    const digitsOnly = trimmed.replace(/\D/g, "");
+    if (digitsOnly.length < 10 || digitsOnly.length > 12) {
+        errors.push("Номер має містити від 10 до 12 цифр (наприклад, +380XXXXXXXXX або 0XXXXXXXXX)");
+    }
+    return errors;
+}
+
+function validateAddress(value: string): string[] {
+    const errors: string[] = [];
+    if (value.trim().length === 0) {
+        errors.push("Вкажіть адресу доставки");
+    }
+    return errors;
+}
+
+
+
 export default function Cart() {
-    const {activeCart, setActiveCart} = useContext(AppContext);
+    const {activeCart, setActiveCart, user} = useContext(AppContext);
+    const navigate = useNavigate();
+
+    const [fullName, setFullName] = useState("");
+    const [phone, setPhone] = useState("");
+    const [address, setAddress] = useState("");
+
+    const [fullNameTouched, setFullNameTouched] = useState(false);
+    const [phoneTouched, setPhoneTouched] = useState(false);
+    const [addressTouched, setAddressTouched] = useState(false);
+    const [showCheckoutError, setShowCheckoutError] = useState(false);
+
+    const fullNameErrors = validateFullName(fullName);
+    const phoneErrors = validatePhone(phone);
+    const addressErrors = validateAddress(address);
+
+    const isGuestFormValid =
+        fullNameErrors.length === 0 &&
+        phoneErrors.length === 0 &&
+        addressErrors.length === 0;
+
+    const canCheckout = Boolean(user) || isGuestFormValid;
+
 
     const decClick = (ci:ICartItem) => {
         if(ci.quantity <= 1) return;
-        let newCart = {...activeCart};
+        const newCart = {...activeCart};
         newCart.items.find(item => item.id == ci.id)!.quantity--;
-        CartSerice.calcPrices(newCart);
+        CartService.calcPrices(newCart);
         setActiveCart(newCart);
     };
 
     const incClick = (ci:ICartItem) => {
         if(ci.quantity >= ci.productVersion.stock) return;
-        let newCart = {...activeCart};
+        const newCart = {...activeCart};
         newCart.items.find(item => item.id == ci.id)!.quantity++;
-        CartSerice.calcPrices(newCart);
+        CartService.calcPrices(newCart);
         setActiveCart(newCart);
     };
 
     const delClick = (ci:ICartItem) => {
         if(confirm("Ви точно хочете видали з кошику цю позицію?")) {
-            let newCart:ICart = {
+            const newCart:ICart = {
                 ...activeCart,
                 items: activeCart.items.filter(item => item.id != ci.id)
             };
-            CartSerice.calcPrices(newCart);
+            CartService.calcPrices(newCart);
             setActiveCart(newCart);
         }
+    };
+
+    // const checkoutClick = () => {
+    //     if (!canCheckout) return;
+    //     alert("Ваше замовлення оформлене");
+    //     setActiveCart(CartSerice.emptyCart);
+    // };
+
+    const checkoutClick = () => {
+        if (!canCheckout) {
+            setFullNameTouched(true);
+            setPhoneTouched(true);
+            setAddressTouched(true);
+            setShowCheckoutError(true);
+            return;
+        }
+        setShowCheckoutError(false);
+        alert("Ваше замовлення оформлене");
+        setActiveCart(CartService.emptyCart);
     };
 
     const fullPrice = activeCart.items.reduce(
@@ -75,11 +153,11 @@ export default function Cart() {
                 </div>
                 <div className='cart-col-2'>
                     <h3>
-                        {ci.productVersion.product?.title} 
+                        {ci.productVersion.product?.title}{' '} 
                         {ci.productVersion.titleAddon}
                     </h3>
                     <p>
-                        {ci.productVersion.product?.description} 
+                        {ci.productVersion.product?.description}{' '} 
                         {ci.productVersion.descriptionAddon}
                     </p>
                 </div>
@@ -146,7 +224,7 @@ export default function Cart() {
                 </div>
             ) : (
                 <div className='cart-summary-hint cart-summary-hint-success'>
-                    Ви заощадили {calculatedDelivery} грн на доставці!
+                    Ви заощадили {calculatedDelivery} грн на доставці
                 </div>
             )}
 
@@ -157,13 +235,114 @@ export default function Cart() {
                 <span>{finalPrice} грн</span>
             </div>
 
-            <SiteButton
-                title='Оформити замовлення' className='cart-checkout-btn' />
+
+
+
+
+            {!user && (
+                        <div className='cart-customer-block'>
+                            <h4>Дані замовника</h4>
+
+                            <div className='cart-field'>
+                                <input
+                                    type='text'
+                                    placeholder='ПІБ'
+                                    value={fullName}
+                                    onChange={e => setFullName(e.target.value)}
+                                    onBlur={() => setFullNameTouched(true)}
+                                    className={`cart-input ${
+                                        fullNameTouched
+                                            ? fullNameErrors.length > 0
+                                                ? 'input-invalid'
+                                                : 'input-valid'
+                                            : ''
+                                    }`}
+                                />
+                                {fullNameTouched && fullNameErrors.length > 0 && (
+                                    <ul className='cart-validation-list'>
+                                        {fullNameErrors.map((err, idx) => (
+                                            <li key={idx}>{err}</li>
+                                        ))}
+                                    </ul>
+                                )}
+                            </div>
+
+                            <div className='cart-field'>
+                                <input
+                                    type='tel'
+                                    placeholder='Телефон (+380...)'
+                                    value={phone}
+                                    onChange={e => setPhone(e.target.value)}
+                                    onBlur={() => setPhoneTouched(true)}
+                                    className={`cart-input ${
+                                        phoneTouched
+                                            ? phoneErrors.length > 0
+                                                ? 'input-invalid'
+                                                : 'input-valid'
+                                            : ''
+                                    }`}
+                                />
+                                {phoneTouched && phoneErrors.length > 0 && (
+                                    <ul className='cart-validation-list'>
+                                        {phoneErrors.map((err, idx) => (
+                                            <li key={idx}>{err}</li>
+                                        ))}
+                                    </ul>
+                                )}
+                            </div>
+
+                            <div className='cart-field'>
+                                <input
+                                    type='text'
+                                    placeholder='Адреса доставки'
+                                    value={address}
+                                    onChange={e => setAddress(e.target.value)}
+                                    onBlur={() => setAddressTouched(true)}
+                                    className={`cart-input ${
+                                        addressTouched
+                                            ? addressErrors.length > 0
+                                                ? 'input-invalid'
+                                                : 'input-valid'
+                                            : ''
+                                    }`}
+                                />
+                                {addressTouched && addressErrors.length > 0 && (
+                                    <ul className='cart-validation-list'>
+                                        {addressErrors.map((err, idx) => (
+                                            <li key={idx}>{err}</li>
+                                        ))}
+                                    </ul>
+                                )}
+                            </div>
+
+                            <SiteButton
+                                buttonType={ButtonTypes.secondary}
+                                title='Увійти'
+                                className='cart-login-btn'
+                                action={() => navigate('/auth', { state: { from: '/cart' } })}
+                            />
+                        </div>
+                    )}
+
+                    <SiteButton
+                        buttonType={canCheckout ? ButtonTypes.primary : ButtonTypes.primary}
+                        action={checkoutClick}
+                        title='Оформити замовлення' className='cart-checkout-btn' 
+                    />
+
+                    {!canCheckout && showCheckoutError && (
+                        <div className='cart-checkout-error'>
+                            Заповніть коректно всі дані замовника або увійдіть в акаунт
+                        </div>
+                    )}
         </div>
       </div>
     }
     </>;
 }
+
+
+
 
 /*
 Кошик споживача: взаємодія користувача та товарів

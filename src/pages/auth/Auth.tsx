@@ -2,7 +2,7 @@ import { useContext, useEffect, useState } from "react";
 import './ui/Auth.css';
 import UserApi from "../../entities/user/api/UserApi";
 import AppContext from "../../features/context/lib/AppContext";
-import { useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import { ButtonTypes, SiteButton } from "../../features/site_button/ui/SiteButton";
 import UserService from "../../entities/user/lib/UserService";
 
@@ -44,15 +44,15 @@ export default function Auth() {
 
     const {user, setUser, setBusy} = useContext(AppContext);
     const navigate = useNavigate();
+    const location = useLocation();
+    const redirectTo = (location.state as { from?: string } | null)?.from || "/profile";
 
     useEffect(() => {
-        if(user) {
-            navigate("/profile");
+        if (user) {
+            navigate(redirectTo, { replace: true });
         }
-    }, [user, navigate]);
+    }, [user, navigate, redirectTo]);
 
-    // const [login, setLogin] = useState("");
-    // const [password, setPassword] = useState("");
     const [login, setLogin] = useState("user");//щоб входити до кабінету
     const [password, setPassword] = useState("User1!");// без пароля 
     const [isRemember, setRemember] = useState(false);
