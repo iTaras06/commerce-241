@@ -1,7 +1,40 @@
 import Base64 from "../../../shared/base64/Base64";
+import type IProductVersion from "../../section/model/IProductVersion";
 import type ICart from "../model/ICart";
 
 export default class CartService {
+    cart: ICart;
+    setCart: React.Dispatch<React.SetStateAction<ICart>>;
+
+    constructor(cart:ICart, setCart:React.Dispatch<React.SetStateAction<ICart>>){
+        this.cart = cart;
+        this.setCart = setCart;
+    }
+
+    isInCart(pv:IProductVersion):boolean {
+        return !!this.cart.items.find(i => i.productVersion.id == pv.id);
+    }
+
+    addProductVersion(pv:IProductVersion):boolean {
+        if(this.isInCart(pv)) return false;
+        const newCart:ICart = {
+            ...this.cart,
+            items: [
+                ...this.cart.items,
+                {
+                    id: Math.random().toString(),
+                    productVersion: pv,
+                    quantity: 1,
+                    price: pv.price,
+                }
+            ],
+        }
+        CartService.calcPrices(newCart);
+
+        this.setCart(newCart);
+        return true;
+
+    };
 
      static #cartKey:string = "cart-241";
     

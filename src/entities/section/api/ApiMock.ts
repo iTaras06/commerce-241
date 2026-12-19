@@ -21,7 +21,7 @@ const sections: ISection[] = [
                 versions: [
                     {
                         id: "laptop-1-1",
-                        titleAddon: "256GB Storage",
+                        titleAddon: "8GB RAM",
                         // color: "#ddd",
                         price: 39500,
                         stock: 10,
@@ -29,7 +29,7 @@ const sections: ISection[] = [
                     },
                     {
                         id: "laptop-1-2",
-                        titleAddon: "384GB Storage",
+                        titleAddon: "16GB RAM",
                         // color: "#444",
                         price: 41500,
                         stock: 10,
@@ -37,7 +37,7 @@ const sections: ISection[] = [
                     },
                     {
                         id: "laptop-1-3",
-                        titleAddon: "Gold",
+                        titleAddon: "32GB RAM",
                         // color: "#c8a033",
                         price: 45000,
                         stock: 10,
@@ -63,14 +63,14 @@ const sections: ISection[] = [
                         stock: 10,
                         imageUrl: "laptop-2.jpg",
                     },
-                    // {
-                    //     id: "laptop-2-2",
-                    //     titleAddon: "384GB Storage",
-                    //     // color: "#444",
-                    //     price: 41500,
-                    //     stock: 10,
-                    //     imageUrl: "laptop-2.jpg",
-                    // },
+                    {
+                        id: "laptop-2-2",
+                        titleAddon: "384GB Storage",
+                        // color: "#444",
+                        price: 41500,
+                        stock: 10,
+                        imageUrl: "laptop-2.jpg",
+                    },
                     // {
                     //     id: "laptop-2-3",
                     //     titleAddon: "Gold",
@@ -129,7 +129,7 @@ const sections: ISection[] = [
                     {
                         id: "laptop-4-1",
                         titleAddon: "256GB Storage",
-                        color: null,
+                        color: "",
                         price: 55500,
                         stock: 10,
                         imageUrl: "laptop-4.jpg",
@@ -137,7 +137,7 @@ const sections: ISection[] = [
                     {
                         id: "laptop-4-2",
                         titleAddon: "384GB Storage",
-                        color: null,
+                        color: "",
                         price: 57500,
                         stock: 10,
                         imageUrl: "laptop-4.jpg",
@@ -196,24 +196,24 @@ const sections: ISection[] = [
                 versions: [
                     {
                         id: "kitchen-2-1",
-                        titleAddon: "Silver",
-                        color: "#ddd",
+                        titleAddon: "Khaki",
+                        color: "#e6cfce",
                         price: 2400,
                         stock: 10,
                         imageUrl: "kitchen-2-1.jpg",
                     },
                     {
                         id: "kitchen-2-2",
-                        titleAddon: "Graphite",
-                        color: "#444",
+                        titleAddon: "Carbon Black",
+                        color: "#2e2c2c",
                         price: 2400,
                         stock: 10,
                         imageUrl: "kitchen-2-2.jpg",
                     },
                     {
                         id: "kitchen-2-3",
-                        titleAddon: "Gold",
-                        color: "#c8a033",
+                        titleAddon: "Colorful",
+                        color: "#da5ec6",
                         price: 2400,
                         stock: 10,
                         imageUrl: "kitchen-2-3.jpg",
@@ -256,7 +256,183 @@ const sections: ISection[] = [
                     }
                 ]
             },
+            {
+                id: "kitchen-5",
+                imageUrl: "kitchen-5-1.jpg",
+                title: "Astercook Knife Set, 6-Piece Kitchen Knife Set with Block, High Carbon Stainless Steel Ultra Sharp Kitchen Knives, Wood Grain Handle, Dishwasher Safe Knife Block Set, Black, Kitchen Utility Knives",
+                rating: 4.7,
+                ratingCnt: 1293,
+                salesCnt: 20000,
+                banner: "Amazon's Choice",
+                versions: [
+                    {
+                        id: "kitchen-5-1", 
+                        imageUrl: "kitchen-5-1.jpg", 
+                        price: 850, 
+                        stock: 15
+                    }
+                ]
+            },
+            {
+                id: "kitchen-6",
+                imageUrl: "kitchen-6-1.jpg",
+                title: "Crock-Pot Portable Electric Lunch Box, Food Warmer, Moonshine Green, 20 oz",
+                description: "Portable 20-Oz. Food Warmer, Keeps Food Warm, Tight-Sealing Lid, Detachable Cord",
+                rating: 4.6,
+                ratingCnt: 14226,
+                salesCnt: 30000,
+                banner: "Amazon's Choice",
+                versions: [
+                    {
+                        id: "kitchen-6-1",
+                        titleAddon: "Green",
+                        color: "#8c9971",
+                        price: 1350,
+                        stock: 8,
+                        imageUrl: "kitchen-6-1.jpg",
+                    },
+                    {
+                        id: "kitchen-6-2",
+                        titleAddon: "Faded Blue",
+                        color: "#326175",
+                        price: 1280,
+                        stock: 6,
+                        imageUrl: "kitchen-6-2.jpg",
+                    },
+                    {
+                        id: "kitchen-6-3",
+                        titleAddon: "Blush Pink",
+                        color: "#a87f97",
+                        price: 1280,
+                        stock: 5,
+                        imageUrl: "kitchen-6-3.jpg",
+                    }
+                ]
+            },
+            {
+                id: "kitchen-7",
+                imageUrl: "kitchen-7-1.jpg",
+                title: "TrendPlain 16oz Olive Oil Sprayer for Cooking, Silicone Pad, Black | Olive Oil Dispenser Bottle, Oil Dispenser For Kitchen Appliances, Home And Kitchen Essentials, Dual Spray And Pour",
+                rating: 4.6,
+                ratingCnt: 51877,
+                salesCnt: 40000,
+                banner: "Best seller",
+                versions: [
+                    {
+                        id: "kitchen-7-1", 
+                        imageUrl: "kitchen-7-1.jpg", 
+                        price: 450, 
+                        stock: 30
+                    }
+                ]
+            },
+            {
+                id: "kitchen-8",
+                imageUrl: "kitchen-8-1.jpg",
+                title: "Electric Salt and Pepper Grinder Set Automatic Battery Pepper Mill Shakers Adjustable Coarseness, Home and Kitchen Appliances White Elephant Christmas Stocking Gifts for Women Men Mom Dad",
+                rating: 4.4,
+                ratingCnt: 10485,
+                salesCnt: 50000,
+                banner: "Amazon's Choice",
+                versions: [
+                    {
+                        id: "kitchen-8-1", 
+                        imageUrl: "kitchen-8-1.jpg", 
+                        price: 1170, 
+                        stock: 30
+                    }
+                ]
+            },
+            {
+                id: "kitchen-9",
+                imageUrl: "kitchen-9-1.jpg",
+                title: "Over the Sink Colander - Strainers and Colanders - Sink Strainer Basket - Expandable Fine Mesh Strainer with Rubber Grip for Veggie, Fruits, Pasta, Home Kitchen Essentials (9.5W x 13.4-21.3L x 3.3H)",
+                rating: 4.5,
+                ratingCnt: 1183,
+                salesCnt: 7000,
+                banner: "Amazon's Choice",
+                versions: [
+                    {
+                        id: "kitchen-9-1", 
+                        imageUrl: "kitchen-9-1.jpg", 
+                        price: 1300, 
+                        stock: 18
+                    }
+                ]
+            },
+            {
+                id: "kitchen-10",
+                imageUrl: "kitchen-10-1.jpg",
+                title: "Turelar Immersion Blender Handheld Corded, 1100W 5 in 1 Hand Blender Set",
+                description: "Trigger Variable Speed, Emulsion Stick Mixer with Food Processor, Whisk, Frother, for Soup, Puree, Baby Food, Anti-scratch",
+                rating: 4.5,
+                ratingCnt: 8891,
+                salesCnt: 30000,
+                banner: "Amazon's Choice",
+                versions: [
+                    {
+                        id: "kitchen-10-1",
+                        titleAddon: "Black",
+                        color: "#222020",
+                        price: 1530,
+                        stock: 20,
+                        imageUrl: "kitchen-10-1.jpg",
+                    },
+                    {
+                        id: "kitchen-10-2",
+                        titleAddon: "Cyan Blue",
+                        color: "#147c80",
+                        price: 2430,
+                        stock: 11,
+                        imageUrl: "kitchen-10-2.jpg",
+                    },
+                    {
+                        id: "kitchen-10-3",
+                        titleAddon: "Orange",
+                        color: "#b63a0a",
+                        price: 2250,
+                        stock: 15,
+                        imageUrl: "kitchen-10-3.jpg",
+                    }
+                ]
+            },
+            {
+                id: "kitchen-11",
+                imageUrl: "kitchen-11-1.jpg",
+                title: "Dash Rapid Egg Cooker, Hard Boiled & Poached, Black",
+                description: "Electric Egg Poacher, Boiler, Steamer & Omelette Maker Machine, Soft, Medium or Hard Eggs, Automatic Shut-Off, BPA-Free",
+                rating: 4.6,
+                ratingCnt: 4477,
+                salesCnt: 30000,
+                banner: "Best seller",
+                versions: [
+                    {
+                        id: "kitchen-11-1", 
+                        imageUrl: "kitchen-11-1.jpg", 
+                        price: 765, 
+                        stock: 25
+                    }
+                ]
+            },
+            {
+                id: "kitchen-12",
+                imageUrl: "kitchen-12-1.jpg",
+                title: "21Pcs Pots and Pans Set Non Stick, Nonstick Detachable Handle Cookware Sets",
+                description: "Induction Kitchen Cooking Set for Camping/RV/Traveling, Dishwasher/Oven Safe Cookware, House Warming Gift with Frying Pans",
+                rating: 4.6,
+                ratingCnt: 1426,
+                salesCnt: 10000,
+                banner: "Amazon's Choice",
+                versions: [
+                    {
+                        id: "kitchen-12-1", 
+                        imageUrl: "kitchen-12-1.jpg", 
+                        price: 3150, 
+                        stock: 8
+                    }
+                ]
+            }
         ]
-    }
+    },
 ];
 export default sections;

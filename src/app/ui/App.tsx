@@ -5,7 +5,6 @@ import Router from "./Router";
 import UserService from "../../entities/user/lib/UserService";
 import type IToast from "../../features/toast/model/IToast";
 import type ICart from "../../entities/cart/model/ICart";
-import CartSerice from "../../entities/cart/lib/CartService";
 import CartService from "../../entities/cart/lib/CartService";
 
 export default function App() {
@@ -49,7 +48,9 @@ export default function App() {
     CartService.saveLocal(cart);
   }, [cart]);
 
-  return <AppContext.Provider value={{activeCart:cart, setActiveCart:setCart, addToast, isBusy, setBusy, user, setUser}}>
+  const cartService = new CartService(cart, setCart);
+
+  return <AppContext.Provider value={{cartService, activeCart:cart, setActiveCart:setCart, addToast, isBusy, setBusy, user, setUser}}>
     <Router toastQueue={toastQueue}  setToastQueue={setToastQueue} />
     
   </AppContext.Provider>;

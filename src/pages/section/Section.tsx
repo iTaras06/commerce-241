@@ -9,7 +9,7 @@ import type ICategory from "../../entities/category/model/ICategory";
 import CategoryApi from "../../entities/category/api/CategoryApi";
 
 export default function Section() {
-    const {slug} = useParams();
+    const {slug, page} = useParams();
     const [section, setSection] = useState<ISection>();
     const [isLoading, setLoading] = useState<boolean>(true);
     const [categories, setCategories] = useState<ICategory[]>([]);
@@ -23,7 +23,7 @@ export default function Section() {
         if(slug) {
             setLoading(true);
             SectionApi
-            .getBySlug(slug)
+            .getBySlug(slug, Number(page || 1))
             .then(setSection)
             .catch(_ => {
                 setSection(undefined);
@@ -67,7 +67,7 @@ export default function Section() {
     return <>
     {isLoading ? <p>Loading...</p>
     : !section ? <p>Not Found</p>
-    : <div>
+    : <div>{page}
         <div className="page-container">
             <div className="left-block-container">
                 <h1>{section.title}</h1>
@@ -119,6 +119,12 @@ export default function Section() {
                 <div className="products-container">
                     {section.products.map(p => <ProductCard key={p.id} product={p} />)}
                 </div>
+
+                {section.pagination && <div className="products-paginator">
+                    {Array.from({ length: section.pagination.totalPages }, (_, i) => <Link to={""}>{i + 1}</Link>
+
+                    )}
+                </div>}
             </div>
         </div>
     </div>

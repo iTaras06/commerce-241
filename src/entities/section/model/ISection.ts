@@ -1,3 +1,4 @@
+import type IPagination from "../../pagination/model/IPagination";
 import type IProduct from "./IProduct";
 
 export default interface ISection {
@@ -6,4 +7,5 @@ export default interface ISection {
     title: string;
     description: string;
     products: IProduct[];
+    pagination?: IPagination,
 }

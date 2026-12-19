@@ -1,12 +1,23 @@
-.product-page-contaner {
+.product-page-container {
     display: flex;
     flex-direction: row;
 }
 .product-page-left {
     flex: 1;
 }
+.product-page-left img {
+    width: 88%;
+    margin: 0 5%;
+}
 .product-page-right {
     flex: 1;
+}
+.product-title {
+    font-size: 2vw;
+    padding: 0;
+}
+.product-description {
+    font-size: 1.75vw;
 }
 .pv-container {
     display: flex;
@@ -18,12 +29,48 @@
     border-radius: 5px;
     /* flex: 1; */
     width: 10vw;
-    height: 20vw;
+    /* height: 20vw; */
     display: flex;
     flex-direction: column;
 }
+.pv-card-selected {
+    border-color: darkgray;
+}
 .pv-card img {
     width: 90%;
-    margin: 50px 5%;
+    margin: 5px 5%;
+    cursor: pointer;
 
+}
+.pv-card p{
+    font-size:  1.25vw;
+    margin: .5em;
+}
+.pv-card b {
+    font-size:  1.45vw;
+    margin: .5em;
+
+}
+.pv-button {
+    font-size: 1.45vw;
+    margin: .5em;
+}
+
+
+.product-single-version {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    margin-top: 16px;
+}
+
+.product-single-price {
+    font-size: 2vw;
+    color: #222;
+}
+
+.product-single-button {
+    font-size: 1.45vw;
+    padding: 0.5em 1.5em;
 }

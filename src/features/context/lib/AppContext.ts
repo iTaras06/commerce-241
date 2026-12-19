@@ -10,6 +10,7 @@ const AppContext = createContext<IAppContext>({
     addToast(_) {throw "addToast Not Implemented";},
     activeCart: CartService.emptyCart,
     setActiveCart(_) {throw "setActiveCart Not Implemented";},
+    cartService: null!,
 });
 
 export default AppContext;
