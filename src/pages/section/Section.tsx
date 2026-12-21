@@ -21,6 +21,7 @@ export default function Section() {
     
     useEffect(() => {
         if(slug) {
+            // console.log("Start loading", slug, Number(page || 1));
             setLoading(true);
             SectionApi
             .getBySlug(slug, Number(page || 1))
@@ -34,7 +35,7 @@ export default function Section() {
             setSection(undefined);
             setLoading(false);
         }
-    }, [slug]);
+    }, [slug, page]);
 
 
 
@@ -58,6 +59,30 @@ export default function Section() {
         }
     };
 
+
+
+
+
+
+
+    const getPaginationItems = (currentPage: number, totalPages: number): (number | string)[] => {
+        if (totalPages <= 5) {
+            return Array.from({ length: totalPages }, (_, i) => i + 1);
+        }
+        if (currentPage <= 2) {
+            return [1, 2, 3, '...', totalPages];
+        }
+        if (currentPage === 3) {
+            return [1, 2, 3, 4, '...', totalPages];
+        }
+        if (currentPage === totalPages - 2) {
+            return [1, '...', totalPages - 3, totalPages - 2, totalPages - 1, totalPages];
+        }
+        if (currentPage >= totalPages - 1) {
+            return [1, '...', totalPages - 2, totalPages - 1, totalPages];
+        }
+        return [1, '...', currentPage - 1, currentPage, currentPage + 1, '...', totalPages];
+    };
 
 
 
@@ -121,9 +146,113 @@ export default function Section() {
                 </div>
 
                 {section.pagination && <div className="products-paginator">
-                    {Array.from({ length: section.pagination.totalPages }, (_, i) => <Link to={""}>{i + 1}</Link>
+                    {(section.pagination?.page ?? 1) == 1
+                    ? <span className="material-symbols-outlined paginator-prev-link paginator-prev-disabled">arrow_back_ios</span>
+                    :<Link to={`/section/${section.slug}/${(section.pagination?.page ?? 2) - 1}`} className="paginator-prev-link">
+                        <span className="material-symbols-outlined">arrow_back_ios</span>
+                    </Link>
+                    }
 
+                    
+                    {/* {Array.from({ length: section.pagination.totalPages }, (_, i) => i+1 == section.pagination?.page
+                    ? <span key={i} className="paginator-page-link paginator-link-active">{i+1}</span>
+                    :<Link className={"paginator-page-link"} 
+                            to={`/section/${section.slug}/${i + 1}`} key={i}>{i + 1}</Link>
+                    )} */}
+
+
+                    {getPaginationItems(section.pagination.page ?? 1, section.pagination.totalPages).map((item, i) =>
+                        item === '...' ? (
+                            <span key={`dots-${i}`} className="paginator-dots">...</span>
+                        ) : item === section.pagination?.page ? (
+                            <span key={item} className="paginator-page-link paginator-link-active">{item}</span>
+                        ) : (
+                            <Link
+                                key={item}
+                                className="paginator-page-link"
+                                to={`/section/${section.slug}/${item}`}
+                            >
+                                {item}
+                            </Link>
+                        )
                     )}
+
+
+
+
+
+
+
+
+
+
+
+                    {/* {(section.pagination?.page ?? 1) == 1
+                    ? <span className="paginator-page-link paginator-link-active">1</span>
+                    : <Link className={"paginator-page-link"} 
+                            to={`/section/${section.slug}`}>1</Link>
+                    }
+                    {(section.pagination?.page ?? 1) > 3 && 
+                        <span className="paginator-ellipsis">...</span>}
+                    
+                    {(section.pagination?.page ?? 1) > 2  && <Link className={"paginator-page-link"} 
+                        to={`/section/${section.slug}/${(section.pagination?.page ?? 2) - 1}`}>{(section.pagination?.page ?? 2) - 1}</Link>
+                    }
+
+                    {(section.pagination?.page ?? 1) >= 2 && (section.pagination?.page ?? 1) < section.pagination.totalPages && 
+                        <span className="paginator-page-link paginator-link-active">{(section.pagination?.page ?? 1)}</span>}
+
+                    {(section.pagination?.page ?? 1) < section.pagination.totalPages - 1 && <Link className={"paginator-page-link"} 
+                        to={`/section/${section.slug}/${(section.pagination?.page ?? 1) + 1}`}>{(section.pagination?.page ?? 1) + 1}</Link>
+                    }
+
+                    {(section.pagination?.page ?? 1) == 1 && section.pagination.totalPages >= 3 && <Link className={"paginator-page-link"} 
+                        to={`/section/${section.slug}/3`}>3</Link>}
+
+                    {(section.pagination?.page ?? 1) < section.pagination.totalPages - 2 && 
+                        <span className="paginator-ellipsis">...</span>}
+                    
+                    {(section.pagination?.page ?? 1) == section.pagination?.totalPages
+                    ? <span className="paginator-page-link paginator-link-active">{section.pagination?.totalPages}</span>
+                    : <Link className={"paginator-page-link"} 
+                            to={`/section/${section.slug}/${section.pagination?.totalPages}`}>{section.pagination?.totalPages}</Link>
+                    } */}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                    {(section.pagination?.page ?? 1) == section.pagination?.totalPages
+                    ? <span className="material-symbols-outlined paginator-next-link paginator-prev-disabled">arrow_forward_ios</span>
+                    :<Link to={`/section/${section.slug}/${(section.pagination?.page ?? 1) + 1}`} className="paginator-next-link">
+                        <span className="material-symbols-outlined">arrow_forward_ios</span>
+                    </Link>
+                    }
+
+
+
+
+
+                    {/* <Link to="" className="paginator-next-link">
+                        <span className="material-symbols-outlined">arrow_forward_ios</span>
+                    </Link> */}
                 </div>}
             </div>
         </div>

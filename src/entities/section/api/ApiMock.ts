@@ -431,7 +431,441 @@ const sections: ISection[] = [
                         stock: 8
                     }
                 ]
-            }
+            },
+            //////////
+            {
+                id: "kitchen-13",
+                imageUrl: "kitchen-11-1.jpg",
+                title: "Dash Rapid Egg Cooker, Hard Boiled & Poached, Black",
+                description: "Electric Egg Poacher, Boiler, Steamer & Omelette Maker Machine, Soft, Medium or Hard Eggs, Automatic Shut-Off, BPA-Free",
+                rating: 4.6,
+                ratingCnt: 4477,
+                salesCnt: 30000,
+                banner: "Best seller",
+                versions: [
+                    {
+                        id: "kitchen-11-1", 
+                        imageUrl: "kitchen-11-1.jpg", 
+                        price: 765, 
+                        stock: 25
+                    }
+                ]
+            },
+            {
+                id: "kitchen-14",
+                imageUrl: "kitchen-12-1.jpg",
+                title: "21Pcs Pots and Pans Set Non Stick, Nonstick Detachable Handle Cookware Sets",
+                description: "Induction Kitchen Cooking Set for Camping/RV/Traveling, Dishwasher/Oven Safe Cookware, House Warming Gift with Frying Pans",
+                rating: 4.6,
+                ratingCnt: 1426,
+                salesCnt: 10000,
+                banner: "Amazon's Choice",
+                versions: [
+                    {
+                        id: "kitchen-12-1", 
+                        imageUrl: "kitchen-12-1.jpg", 
+                        price: 3150, 
+                        stock: 8
+                    }
+                ]
+            },
+            {
+                id: "kitchen-15",
+                imageUrl: "kitchen-11-1.jpg",
+                title: "Dash Rapid Egg Cooker, Hard Boiled & Poached, Black",
+                description: "Electric Egg Poacher, Boiler, Steamer & Omelette Maker Machine, Soft, Medium or Hard Eggs, Automatic Shut-Off, BPA-Free",
+                rating: 4.6,
+                ratingCnt: 4477,
+                salesCnt: 30000,
+                banner: "Best seller",
+                versions: [
+                    {
+                        id: "kitchen-11-1", 
+                        imageUrl: "kitchen-11-1.jpg", 
+                        price: 765, 
+                        stock: 25
+                    }
+                ]
+            },
+            {
+                id: "kitchen-16",
+                imageUrl: "kitchen-12-1.jpg",
+                title: "21Pcs Pots and Pans Set Non Stick, Nonstick Detachable Handle Cookware Sets",
+                description: "Induction Kitchen Cooking Set for Camping/RV/Traveling, Dishwasher/Oven Safe Cookware, House Warming Gift with Frying Pans",
+                rating: 4.6,
+                ratingCnt: 1426,
+                salesCnt: 10000,
+                banner: "Amazon's Choice",
+                versions: [
+                    {
+                        id: "kitchen-12-1", 
+                        imageUrl: "kitchen-12-1.jpg", 
+                        price: 3150, 
+                        stock: 8
+                    }
+                ]
+            },
+            {
+                id: "kitchen-17",
+                imageUrl: "kitchen-11-1.jpg",
+                title: "Dash Rapid Egg Cooker, Hard Boiled & Poached, Black",
+                description: "Electric Egg Poacher, Boiler, Steamer & Omelette Maker Machine, Soft, Medium or Hard Eggs, Automatic Shut-Off, BPA-Free",
+                rating: 4.6,
+                ratingCnt: 4477,
+                salesCnt: 30000,
+                banner: "Best seller",
+                versions: [
+                    {
+                        id: "kitchen-11-1", 
+                        imageUrl: "kitchen-11-1.jpg", 
+                        price: 765, 
+                        stock: 25
+                    }
+                ]
+            },
+            {
+                id: "kitchen-18",
+                imageUrl: "kitchen-12-1.jpg",
+                title: "21Pcs Pots and Pans Set Non Stick, Nonstick Detachable Handle Cookware Sets",
+                description: "Induction Kitchen Cooking Set for Camping/RV/Traveling, Dishwasher/Oven Safe Cookware, House Warming Gift with Frying Pans",
+                rating: 4.6,
+                ratingCnt: 1426,
+                salesCnt: 10000,
+                banner: "Amazon's Choice",
+                versions: [
+                    {
+                        id: "kitchen-12-1", 
+                        imageUrl: "kitchen-12-1.jpg", 
+                        price: 3150, 
+                        stock: 8
+                    }
+                ]
+            },
+            {
+                id: "kitchen-19",
+                imageUrl: "kitchen-11-1.jpg",
+                title: "Dash Rapid Egg Cooker, Hard Boiled & Poached, Black",
+                description: "Electric Egg Poacher, Boiler, Steamer & Omelette Maker Machine, Soft, Medium or Hard Eggs, Automatic Shut-Off, BPA-Free",
+                rating: 4.6,
+                ratingCnt: 4477,
+                salesCnt: 30000,
+                banner: "Best seller",
+                versions: [
+                    {
+                        id: "kitchen-11-1", 
+                        imageUrl: "kitchen-11-1.jpg", 
+                        price: 765, 
+                        stock: 25
+                    }
+                ]
+            },
+            {
+                id: "kitchen-20",
+                imageUrl: "kitchen-12-1.jpg",
+                title: "21Pcs Pots and Pans Set Non Stick, Nonstick Detachable Handle Cookware Sets",
+                description: "Induction Kitchen Cooking Set for Camping/RV/Traveling, Dishwasher/Oven Safe Cookware, House Warming Gift with Frying Pans",
+                rating: 4.6,
+                ratingCnt: 1426,
+                salesCnt: 10000,
+                banner: "Amazon's Choice",
+                versions: [
+                    {
+                        id: "kitchen-12-1", 
+                        imageUrl: "kitchen-12-1.jpg", 
+                        price: 3150, 
+                        stock: 8
+                    }
+                ]
+            },
+            {
+                id: "kitchen-21",
+                imageUrl: "kitchen-11-1.jpg",
+                title: "Dash Rapid Egg Cooker, Hard Boiled & Poached, Black",
+                description: "Electric Egg Poacher, Boiler, Steamer & Omelette Maker Machine, Soft, Medium or Hard Eggs, Automatic Shut-Off, BPA-Free",
+                rating: 4.6,
+                ratingCnt: 4477,
+                salesCnt: 30000,
+                banner: "Best seller",
+                versions: [
+                    {
+                        id: "kitchen-11-1", 
+                        imageUrl: "kitchen-11-1.jpg", 
+                        price: 765, 
+                        stock: 25
+                    }
+                ]
+            },
+            {
+                id: "kitchen-22",
+                imageUrl: "kitchen-12-1.jpg",
+                title: "21Pcs Pots and Pans Set Non Stick, Nonstick Detachable Handle Cookware Sets",
+                description: "Induction Kitchen Cooking Set for Camping/RV/Traveling, Dishwasher/Oven Safe Cookware, House Warming Gift with Frying Pans",
+                rating: 4.6,
+                ratingCnt: 1426,
+                salesCnt: 10000,
+                banner: "Amazon's Choice",
+                versions: [
+                    {
+                        id: "kitchen-12-1", 
+                        imageUrl: "kitchen-12-1.jpg", 
+                        price: 3150, 
+                        stock: 8
+                    }
+                ]
+            },
+            {
+                id: "kitchen-23",
+                imageUrl: "kitchen-11-1.jpg",
+                title: "Dash Rapid Egg Cooker, Hard Boiled & Poached, Black",
+                description: "Electric Egg Poacher, Boiler, Steamer & Omelette Maker Machine, Soft, Medium or Hard Eggs, Automatic Shut-Off, BPA-Free",
+                rating: 4.6,
+                ratingCnt: 4477,
+                salesCnt: 30000,
+                banner: "Best seller",
+                versions: [
+                    {
+                        id: "kitchen-11-1", 
+                        imageUrl: "kitchen-11-1.jpg", 
+                        price: 765, 
+                        stock: 25
+                    }
+                ]
+            },
+            {
+                id: "kitchen-24",
+                imageUrl: "kitchen-12-1.jpg",
+                title: "21Pcs Pots and Pans Set Non Stick, Nonstick Detachable Handle Cookware Sets",
+                description: "Induction Kitchen Cooking Set for Camping/RV/Traveling, Dishwasher/Oven Safe Cookware, House Warming Gift with Frying Pans",
+                rating: 4.6,
+                ratingCnt: 1426,
+                salesCnt: 10000,
+                banner: "Amazon's Choice",
+                versions: [
+                    {
+                        id: "kitchen-12-1", 
+                        imageUrl: "kitchen-12-1.jpg", 
+                        price: 3150, 
+                        stock: 8
+                    }
+                ]
+            },
+            {
+                id: "kitchen-25",
+                imageUrl: "kitchen-7-1.jpg",
+                title: "TrendPlain 16oz Olive Oil Sprayer for Cooking, Silicone Pad, Black | Olive Oil Dispenser Bottle, Oil Dispenser For Kitchen Appliances, Home And Kitchen Essentials, Dual Spray And Pour",
+                rating: 4.6,
+                ratingCnt: 51877,
+                salesCnt: 40000,
+                banner: "Best seller",
+                versions: [
+                    {
+                        id: "kitchen-7-1", 
+                        imageUrl: "kitchen-7-1.jpg", 
+                        price: 450, 
+                        stock: 30
+                    }
+                ]
+            },
+            {
+                id: "kitchen-26",
+                imageUrl: "kitchen-12-1.jpg",
+                title: "21Pcs Pots and Pans Set Non Stick, Nonstick Detachable Handle Cookware Sets",
+                description: "Induction Kitchen Cooking Set for Camping/RV/Traveling, Dishwasher/Oven Safe Cookware, House Warming Gift with Frying Pans",
+                rating: 4.6,
+                ratingCnt: 1426,
+                salesCnt: 10000,
+                banner: "Amazon's Choice",
+                versions: [
+                    {
+                        id: "kitchen-12-1", 
+                        imageUrl: "kitchen-12-1.jpg", 
+                        price: 3150, 
+                        stock: 8
+                    }
+                ]
+            },
+            {
+                id: "kitchen-27",
+                imageUrl: "kitchen-11-1.jpg",
+                title: "Dash Rapid Egg Cooker, Hard Boiled & Poached, Black",
+                description: "Electric Egg Poacher, Boiler, Steamer & Omelette Maker Machine, Soft, Medium or Hard Eggs, Automatic Shut-Off, BPA-Free",
+                rating: 4.6,
+                ratingCnt: 4477,
+                salesCnt: 30000,
+                banner: "Best seller",
+                versions: [
+                    {
+                        id: "kitchen-11-1", 
+                        imageUrl: "kitchen-11-1.jpg", 
+                        price: 765, 
+                        stock: 25
+                    }
+                ]
+            },
+            {
+                id: "kitchen-28",
+                imageUrl: "kitchen-12-1.jpg",
+                title: "21Pcs Pots and Pans Set Non Stick, Nonstick Detachable Handle Cookware Sets",
+                description: "Induction Kitchen Cooking Set for Camping/RV/Traveling, Dishwasher/Oven Safe Cookware, House Warming Gift with Frying Pans",
+                rating: 4.6,
+                ratingCnt: 1426,
+                salesCnt: 10000,
+                banner: "Amazon's Choice",
+                versions: [
+                    {
+                        id: "kitchen-12-1", 
+                        imageUrl: "kitchen-12-1.jpg", 
+                        price: 3150, 
+                        stock: 8
+                    }
+                ]
+            },
+            {
+                id: "kitchen-29",
+                imageUrl: "kitchen-11-1.jpg",
+                title: "Dash Rapid Egg Cooker, Hard Boiled & Poached, Black",
+                description: "Electric Egg Poacher, Boiler, Steamer & Omelette Maker Machine, Soft, Medium or Hard Eggs, Automatic Shut-Off, BPA-Free",
+                rating: 4.6,
+                ratingCnt: 4477,
+                salesCnt: 30000,
+                banner: "Best seller",
+                versions: [
+                    {
+                        id: "kitchen-11-1", 
+                        imageUrl: "kitchen-11-1.jpg", 
+                        price: 765, 
+                        stock: 25
+                    }
+                ]
+            },
+            {
+                id: "kitchen-30",
+                imageUrl: "kitchen-12-1.jpg",
+                title: "21Pcs Pots and Pans Set Non Stick, Nonstick Detachable Handle Cookware Sets",
+                description: "Induction Kitchen Cooking Set for Camping/RV/Traveling, Dishwasher/Oven Safe Cookware, House Warming Gift with Frying Pans",
+                rating: 4.6,
+                ratingCnt: 1426,
+                salesCnt: 10000,
+                banner: "Amazon's Choice",
+                versions: [
+                    {
+                        id: "kitchen-12-1", 
+                        imageUrl: "kitchen-12-1.jpg", 
+                        price: 3150, 
+                        stock: 8
+                    }
+                ]
+            },
+            {
+                id: "kitchen-31",
+                imageUrl: "kitchen-11-1.jpg",
+                title: "Dash Rapid Egg Cooker, Hard Boiled & Poached, Black",
+                description: "Electric Egg Poacher, Boiler, Steamer & Omelette Maker Machine, Soft, Medium or Hard Eggs, Automatic Shut-Off, BPA-Free",
+                rating: 4.6,
+                ratingCnt: 4477,
+                salesCnt: 30000,
+                banner: "Best seller",
+                versions: [
+                    {
+                        id: "kitchen-11-1", 
+                        imageUrl: "kitchen-11-1.jpg", 
+                        price: 765, 
+                        stock: 25
+                    }
+                ]
+            },
+            {
+                id: "kitchen-32",
+                imageUrl: "kitchen-12-1.jpg",
+                title: "21Pcs Pots and Pans Set Non Stick, Nonstick Detachable Handle Cookware Sets",
+                description: "Induction Kitchen Cooking Set for Camping/RV/Traveling, Dishwasher/Oven Safe Cookware, House Warming Gift with Frying Pans",
+                rating: 4.6,
+                ratingCnt: 1426,
+                salesCnt: 10000,
+                banner: "Amazon's Choice",
+                versions: [
+                    {
+                        id: "kitchen-12-1", 
+                        imageUrl: "kitchen-12-1.jpg", 
+                        price: 3150, 
+                        stock: 8
+                    }
+                ]
+            },
+            {
+                id: "kitchen-33",
+                imageUrl: "kitchen-11-1.jpg",
+                title: "Dash Rapid Egg Cooker, Hard Boiled & Poached, Black",
+                description: "Electric Egg Poacher, Boiler, Steamer & Omelette Maker Machine, Soft, Medium or Hard Eggs, Automatic Shut-Off, BPA-Free",
+                rating: 4.6,
+                ratingCnt: 4477,
+                salesCnt: 30000,
+                banner: "Best seller",
+                versions: [
+                    {
+                        id: "kitchen-11-1", 
+                        imageUrl: "kitchen-11-1.jpg", 
+                        price: 765, 
+                        stock: 25
+                    }
+                ]
+            },
+            {
+                id: "kitchen-34",
+                imageUrl: "kitchen-12-1.jpg",
+                title: "21Pcs Pots and Pans Set Non Stick, Nonstick Detachable Handle Cookware Sets",
+                description: "Induction Kitchen Cooking Set for Camping/RV/Traveling, Dishwasher/Oven Safe Cookware, House Warming Gift with Frying Pans",
+                rating: 4.6,
+                ratingCnt: 1426,
+                salesCnt: 10000,
+                banner: "Amazon's Choice",
+                versions: [
+                    {
+                        id: "kitchen-12-1", 
+                        imageUrl: "kitchen-12-1.jpg", 
+                        price: 3150, 
+                        stock: 8
+                    }
+                ]
+            },
+            {
+                id: "kitchen-35",
+                imageUrl: "kitchen-11-1.jpg",
+                title: "Dash Rapid Egg Cooker, Hard Boiled & Poached, Black",
+                description: "Electric Egg Poacher, Boiler, Steamer & Omelette Maker Machine, Soft, Medium or Hard Eggs, Automatic Shut-Off, BPA-Free",
+                rating: 4.6,
+                ratingCnt: 4477,
+                salesCnt: 30000,
+                banner: "Best seller",
+                versions: [
+                    {
+                        id: "kitchen-11-1", 
+                        imageUrl: "kitchen-11-1.jpg", 
+                        price: 765, 
+                        stock: 25
+                    }
+                ]
+            },
+            {
+                id: "kitchen-36",
+                imageUrl: "kitchen-12-1.jpg",
+                title: "21Pcs Pots and Pans Set Non Stick, Nonstick Detachable Handle Cookware Sets",
+                description: "Induction Kitchen Cooking Set for Camping/RV/Traveling, Dishwasher/Oven Safe Cookware, House Warming Gift with Frying Pans",
+                rating: 4.6,
+                ratingCnt: 1426,
+                salesCnt: 10000,
+                banner: "Amazon's Choice",
+                versions: [
+                    {
+                        id: "kitchen-12-1", 
+                        imageUrl: "kitchen-12-1.jpg", 
+                        price: 3150, 
+                        stock: 8
+                    }
+                ]
+            },
+
+
         ]
     },
 ];
