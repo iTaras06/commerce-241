@@ -1,0 +1,80 @@
+.app-modal {
+    position: fixed;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    background-color: #dddddd77;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.app-modal-content {
+    background-color: snow;
+    border-radius: 10px;
+    box-shadow: 2px 2px 5px 3px #bbb;
+    width: 30%;
+    min-width: 300px;
+    min-height: 30%;
+    max-height: 80%;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+}
+.app-modal-close {
+    align-self: flex-end;
+    color: maroon;
+    cursor: pointer;
+    padding: 10px 10px 5px 5px;
+}
+.app-modal-title {
+    font-size: 2.25vw;
+    text-align: center;
+    margin: -20px 40px  5px 40px;
+    padding: 0;
+}
+.app-modal-message {
+    font-size: 1.39vw;
+    flex: 1;
+    margin: 0 15px ;
+    text-align: justify;
+}
+.app-modal-buttons {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-evenly;
+    margin: 10px 15px;
+
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+}
+
+
+
+.app-modal-custom-btn {
+    display: inline-flex;
+    align-items: center;
+}
+.app-modal-img-btn {
+    width: 40px;
+    height: 40px;
+    object-fit: cover;
+    border-radius: 50%;
+    cursor: pointer;
+    border: 2px solid transparent;
+    transition: transform 0.15s ease, border-color 0.15s ease;
+}
+.app-modal-img-btn:hover {
+    transform: scale(1.1);
+    border-color: #8b1793;
+}
+.app-modal-icon-btn {
+    font-size: 32px;
+    color: #d93025;
+    cursor: pointer;
+    transition: transform 0.15s ease;
+}
+.app-modal-icon-btn:hover {
+    transform: scale(1.15);
+}
