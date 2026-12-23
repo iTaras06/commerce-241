@@ -8,6 +8,8 @@ import type ICart from "../../entities/cart/model/ICart";
 import CartService from "../../entities/cart/lib/CartService";
 import Modal from  "./Modal";
 import type IModal from "../../features/modal/model/IModal";
+import themeLight from "./ThemeLight";
+import type ITheme from "../../features/theme/model/ITheme";
 
 export default function App() {
   const [user, setUser] = useState<IUser|undefined>();
@@ -27,6 +29,7 @@ export default function App() {
     }
   };
   const [modal, setModal] = useState<IModal>();
+  const [theme, setTheme] = useState<ITheme>(themeLight);
 
 
   // при запуску застосунку перевіряємо наявність збережених
@@ -53,7 +56,7 @@ export default function App() {
 
   const cartService = new CartService(cart, setCart);
 
-  return <AppContext.Provider value={{showModal:setModal, cartService, activeCart:cart, setActiveCart:setCart, addToast, isBusy, setBusy, user, setUser}}>
+  return <AppContext.Provider value={{theme, setTheme, showModal:setModal, cartService, activeCart:cart, setActiveCart:setCart, addToast, isBusy, setBusy, user, setUser}}>
     <Router toastQueue={toastQueue}  setToastQueue={setToastQueue} />
     {modal && <Modal modal={modal} setModal={setModal}/>}
     

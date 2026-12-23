@@ -4,7 +4,6 @@
     top: 0;
     right: 0;
     bottom: 0;
-    background-color: #dddddd77;
     display: flex;
     justify-content: center;
     align-items: center;
@@ -49,8 +48,6 @@
     align-items: center;
     gap: 8px;
 }
-
-
 
 .app-modal-custom-btn {
     display: inline-flex;

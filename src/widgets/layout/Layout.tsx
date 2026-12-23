@@ -4,13 +4,15 @@ import { useContext, useEffect, useRef, useState } from "react";
 import AppContext from "../../features/context/lib/AppContext";
 import type IToast from "../../features/toast/model/IToast";
 import { ToastType } from "../../features/toast/model/IToast";
+import themeLight from "../../app/ui/ThemeLight";
+import themeDark from "../../app/ui/ThemeDark";
 
 export default function Layout(
     {toastQueue, setToastQueue}:
     {toastQueue:IToast[], setToastQueue:React.Dispatch<React.SetStateAction<IToast[]>>}
 
 ) {
-    const {isBusy, user, activeCart} = useContext(AppContext);
+    const {isBusy, user, activeCart, theme, setTheme} = useContext(AppContext);
     const [shownToast, setShownToast] = useState<IToast|undefined>();
     const timerRef = useRef<number | undefined>(undefined);
 
@@ -29,9 +31,6 @@ export default function Layout(
         shownToast.action?.();
         closeToast(shownToast.id);
     };
-
-
-
 
 
 
@@ -66,6 +65,8 @@ export default function Layout(
         }
     }, [toastQueue, shownToast]);
 
+    
+
 
     const getToastType = (toast: IToast): ToastType => {
         if (toast.type) return toast.type;
@@ -82,11 +83,24 @@ export default function Layout(
     };
 
     const currentToastType = shownToast ? getToastType(shownToast) : ToastType.info;
+
+    const isLight = theme.colorScheme.surface === themeLight.colorScheme.surface;
+    const themeSeclectorClick = () => {
+        setTheme(isLight ? themeDark : themeLight);
+    };
+    
+    // const themeSeclectorClick = () => {
+    //     setTheme(theme.colorScheme.surface == themeLight.colorScheme.surface
+    //         ? themeDark : themeLight
+    //     )
+    // }
     
     return <>
 
 
-    <header>
+    <header style={{
+        color:theme.colorScheme.onTertiary,
+        backgroundColor:theme.colorScheme.tertiary}}>
         
         <div className="header-top">
 
@@ -95,9 +109,20 @@ export default function Layout(
                 Commerce-241
             </Link> */}
 
-            <Link to="/" className="header-item logo-box">
-                <span className="logo-text">Commerce-241</span>
-            </Link>
+
+                <span onClick={themeSeclectorClick}
+                    style={{
+                        backgroundColor: theme.colorScheme.surface, 
+                        color: theme.colorScheme.onSurface,
+                    }} 
+                    className="theme-selector material-symbols-outlined"
+                    title={isLight ? "Увімкнути темну тему" : "Увімкнути світлу тему"}>
+                    {isLight ? "dark_mode" : "light_mode"}
+                </span>
+
+                <Link to="/" className="header-item logo-box">
+                    <span className="logo-text">Commerce-241</span>
+                </Link>
 
 
 
@@ -248,23 +273,6 @@ export default function Layout(
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
                 {/* <div className="cart-icon-wrapper">
                     <span className="cart-count">0</span>
                 </div> */}
@@ -318,7 +326,7 @@ export default function Layout(
 
 
     
-    <main>
+    <main style={{backgroundColor:theme.colorScheme.surface, color:theme.colorScheme.onSurface}}>
         <Outlet />
     </main>
 
