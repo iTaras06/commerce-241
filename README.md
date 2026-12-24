@@ -1,32 +1,39 @@
-# React + TypeScript + Vite
+# Commerce-241
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Навчальний вебзастосунок інтернет-магазину в стилі Amazon, розроблений на **React + TypeScript + Vite** з використанням архітектури **Feature-Sliced Design (FSD)**.
 
-Currently, two official plugins are available:
+## Основний функціонал
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- **Каталог і сторінка товару**: відображення товарів з підтримкою однієї або кількох версій/варіантів.
+- **Кошик (`CartService`)**:
+  - збереження стану в `localStorage` (з Base64-кодуванням);
+  - зміна кількості товарів та автоматичний перерахунок підсумку;
+  - знижка **50% на кожний 3-й товар**;
+  - безкоштовна доставка від `5000 грн` (`FREE_DELIVERY_THRESHOLD = 5000`).
+- **Оформлення замовлення**: валідація даних для гостей (ПІБ, телефон 10–12 цифр, адреса доставки) або швидке оформлення для авторизованого користувача.
+- **Пагінація та навігація**: розумна пагінація (`1 2 3 ... 12`) і плавна горизонтальна прокрутка категорій.
+- **Система модальних вікон (`Modal`)**: підтримка змішаного набору кнопок (`IModalButton` та довільні `React.JSX.Element`, зокрема `SiteButton`, зображення, іконки) і закриття по кліку на фон (`isCancellable`).
+- **Сповіщення (`Toast`)**: черга повідомлень різних типів (`info`, `warning`, `error`), термінові сповіщення (`isUrgent`) та дії по кліку.
+- **Теми та типографіка (Material Design 3)**:
+  - перемикання між світлою (`ThemeLight`) та темною (`ThemeDark`) темами в спокійній помаранчево-теракотовій палітрі;
+  - передача кольорів станів (`primary`, `primaryContainer`, `primaryFixed`, `primaryFixedDim` тощо) через CSS-перемінні без захардкоджених кольорів у `SiteButton.css`;
+  - перемикання шрифтів: без засічок (**Nunito Sans**) та із засічками (**Merriweather**).
 
-## React Compiler
+## Технології
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- **React** + **TypeScript**
+- **Vite**
+- **React Router**
+- **Oxlint**
+- **Material Symbols** & **Google Fonts** (`Nunito Sans`, `Merriweather`)
 
-## Expanding the Oxlint configuration
+## Структура проєкту (FSD)
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
-```
-
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+```text
+src/
+├── app/       # Точка входу, роутер, теми (ThemeLight / ThemeDark), типографіка, Modal
+├── entities/  # Бізнес-сутності (user, cart, CartService, UserService)
+├── features/  # Функціональність (context, modal, site_button, theme, toast)
+├── pages/     # Сторінки застосунку (about, cart, auth тощо)
+├── shared/    # Утиліти кодування/декодування Base64 (RFC 4648) для Unicode та URL
+└── widgets/   # Великі UI-блоки (Layout: шапка, перемикачі тем/шрифтів, футер)
