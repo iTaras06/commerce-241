@@ -6,7 +6,7 @@ import './ui/Home.css';
 import AppContext from "../../features/context/lib/AppContext";
 
 export default function Home() {
-    const {setBusy} = useContext(AppContext);
+    const {setBusy, theme} = useContext(AppContext);
     const [categories, setCategories] = useState<ICategory[]>([]);
 
     useEffect(() => {
@@ -17,8 +17,8 @@ export default function Home() {
     }, []);
 
     return <>
-    <h2>
-        {/* <span className="material-symbols-outlined">home</span> */}
+
+    <h2 style={theme.typography.headlineMediumEmphasized}>
         Вітаємо у крамниці!
     </h2>
 
@@ -30,14 +30,9 @@ export default function Home() {
 
         <Link to="" className="category-title">
             <span>{ctg.title}</span>
-            {/* <span className="category-arrow">&#8250;</span> */}
             <span className="category-arrow">{"\u276F"}</span>
         </Link>
         
-
-        {/* <h2><span>{ctg.title}</span> <span>{"\u276F"}</span></h2> */}
-        
-
 
         {ctg.items.map(item => <div key={item.id} className="category-item">
             <Link to={`/section/${item.href}`}>
@@ -47,9 +42,6 @@ export default function Home() {
         </div>)}
     </div>)}
 
-
-
-
-    </div>
-    </>;
+</div>
+</>;
 }

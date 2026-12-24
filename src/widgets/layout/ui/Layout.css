@@ -15,33 +15,6 @@ body {
     font-family: Arial, sans-serif;
 }
 
-/* header {
-    background-color: #ed6015;
-    color: snow;
-    padding: 1rem;
-    display: flex;
-    flex-direction: row;
-    justify-content: space-between;
-} */
-/* header nav {
-    display: flex;
-    gap: 1rem;
-} */
-/* .nav-link{
-    color: snow;
-    text-decoration:none;
-} */
-/* .nav-logo {
-    color: snow;
-    text-decoration: none;
-} */
-/* .nav-user-avatar {
-    max-width: 24px;
-    max-height: 24px;
-    border-radius: 50%;
-} */
-
-
 .header-item {
     display: flex;
     align-items: center;
@@ -56,7 +29,6 @@ body {
     white-space: nowrap;
     font-family: inherit;
     font-size: 12px;
-    /* font-weight: 700; */
 }
 
 .header-item:hover {
@@ -72,27 +44,25 @@ body {
     gap: 8px;
 }
 
-
-
 .theme-selector {
-    display: inline-block;
-    border-radius: 50%;
-    cursor: pointer;
-    width: 1em;
-    height: 1em;
-
+    display: inline-flex;
     align-items: center;
     justify-content: center;
-    font-size: 18px;
+    border-radius: 50%;
+    cursor: pointer;
+    width: 1.2em;
+    height: 1.2em;
+
+    font-size: 16px;
+    line-height: 1;  
+    padding: 0;         
     user-select: none;
     transition: transform 0.15s ease;
 }
+
 .theme-selector:hover {
     transform: scale(1.1);
 }
-
-
-
 
 
 .logo-box {
@@ -235,13 +205,13 @@ body {
 .cart-box {
     gap: 2px;
     position: relative;
-    top:4px;
+    top: 3px;
 
 }
 .cart-box span {
     position: absolute;
     left: 17px;
-    top: 1px;
+    top: -5px;
     color: snow;
     font-weight: 500;
 }
@@ -299,9 +269,6 @@ body {
 }
 
 .nav-user-avatar {
-    /* max-width: 24px;
-    max-height: 24px;
-    border-radius: 50%; */
     width: 28px;
     height: 28px;
     border-radius: 50%;
@@ -330,10 +297,6 @@ main {
     background-color: #19202b;
 }
 
-/* footer {
-    background-color: #444;
-    color: snow;
-} */
 
 .footer-main {
     background-color: #131a22;
@@ -415,26 +378,8 @@ main {
     justify-content: center;
     align-items: start;
     pointer-events: none;
-    /* background-color: #81350d; */
 }
 
-/* .toast-view {
-    background-color: #9d8272;
-    color: snow;
-    border-radius: 6px;
-    margin: 1em 2em;
-    padding: 10px;
-} */
-
-/* .toast-view {
-    color: snow;
-    border-radius: 10px;
-    padding: 1em 2em;
-    pointer-events: auto;
-    cursor: pointer;
-    user-select: none;
-    transition: transform 0.15s ease, opacity 0.15s ease;
-} */
 .toast-view {
     min-width: 280px;
     max-width: 420px;
@@ -489,7 +434,6 @@ main {
     line-height: 1.4;
 }
 .toast-view-clickable .toast-body {
-    /* text-decoration: underline; */
     text-underline-offset: 3px;
 }
 .toast-view-info {

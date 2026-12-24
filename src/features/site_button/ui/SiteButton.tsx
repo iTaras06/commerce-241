@@ -21,6 +21,7 @@ function SiteButton(
     }
 ) {
     const {theme} = useContext(AppContext);
+    
     buttonType ??= ButtonTypes.primary;
 
     return <button 

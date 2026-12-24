@@ -1,4 +1,6 @@
 import type ITheme from "../../features/theme/model/ITheme";
+import typographyNunito from "./TypographyNunito";
+
 
 const themeDark:ITheme = {
     colorScheme: {
@@ -33,7 +35,7 @@ const themeDark:ITheme = {
         onSurface:            "#F0F0F0",
         outline:              "#6e6e6e",
     },
-    typography: {},
+    typography: typographyNunito,
 }
 
 export default themeDark;

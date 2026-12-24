@@ -63,39 +63,6 @@ export default class CartService {
             }
         }
     
-        // static loadLocal():ICart | undefined {
-        //     const cartData = window.localStorage.getItem(
-        //         CartService.#cartKey
-        //     );
-        //     if(cartData == null) return undefined;
-    
-    
-        //     try {
-        //         const user: ICart = JSON.parse(Base64.decode(cartData));
-        //         const expTime = Number(user?.token?.exp);
-        //         const now = Date.now();
-    
-        //         const bufferMs = 10 * 1000;
-    
-        //         if (!expTime || Number.isNaN(expTime) || expTime - bufferMs <= now) {
-        //             console.warn("UserService: токен недійсний або термін його дії добігає кінця. Збережені дані видалено.", {
-        //                 exp: expTime,
-        //                 now,
-        //                 remainingSec: Math.round((expTime - now) / 1000)
-        //             });
-        //             CartService.deleteLocal();
-        //             return undefined;
-        //         }
-    
-        //         console.log(`UserService: токен дійсний (залишилось ~${Math.round((expTime - now) / 1000)} сек.)`);
-        //         return user;
-        //     }
-        //     catch (err) {
-        //         console.error("UserService: помилка читання збережених даних", err);
-        //         CartService.deleteLocal();
-        //         return undefined;
-        //     }
-        // }
     
         static deleteLocal():void {
             window.localStorage.removeItem(
@@ -103,38 +70,6 @@ export default class CartService {
             );
         }
 
-
-
-
-
-
-
-
-
-
-
-    // static calcPrices(cart:ICart) {
-    //      // будь-яка зміна кошику потребує перерахунку усіх цін в своєму складі
-
-    //         let cartPrice = 0;
-    //         for(let ci of cart.items) {
-
-    //             let ciPrice = 0;
-    //             if(ci.quantity > 2) {
-                    
-    //                 ciPrice = ci.productVersion.price * ci.quantity * 0.9;
-    //             }
-    //             else {
-    //                 ciPrice = ci.productVersion.price * ci.quantity;
-    //             }
-    //             ci.price = ciPrice;
-    //             cartPrice += ciPrice;
-
-    //         }
-            
-    //         cart.price = cartPrice;
-
-    // }
 
     static calcPrices(cart: ICart) {
         // будь-яка зміна кошику потребує перерахунку усіх цін в своєму складі
