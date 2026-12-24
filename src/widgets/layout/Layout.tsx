@@ -297,7 +297,7 @@ export default function Layout(
             </div>
 
             <div className="footer-copyright">
-                Розробка комерційних додатків, &copy; ITSTEP, KN-P-241, 2026
+                Розробка комерційних додатків, &copy; ITSTEP, 2026
                         
                     --{toastQueue.length}--  
 
